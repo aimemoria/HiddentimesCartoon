@@ -1,0 +1,394 @@
+{
+ "events": [
+  {
+   "sound": "cloth",
+   "shot": "wide",
+   "frame": 4,
+   "time": 0.583
+  },
+  {
+   "sound": "step-soft-wood",
+   "shot": "wide",
+   "frame": 12,
+   "time": 0.917
+  },
+  {
+   "sound": "step-hard-shoe",
+   "shot": "wide",
+   "frame": 28,
+   "time": 1.583
+  },
+  {
+   "sound": "cloth",
+   "shot": "wide",
+   "frame": 24,
+   "time": 1.417
+  },
+  {
+   "sound": "chair take",
+   "shot": "wide",
+   "frame": 37,
+   "time": 1.958
+  },
+  {
+   "sound": "wood-crack",
+   "shot": "wide",
+   "frame": 45,
+   "time": 2.292
+  },
+  {
+   "sound": "cloth",
+   "shot": "wide",
+   "frame": 44,
+   "time": 2.25
+  },
+  {
+   "sound": "breath",
+   "shot": "wide",
+   "frame": 50,
+   "time": 2.5
+  },
+  {
+   "sound": "chair take",
+   "shot": "wide",
+   "frame": 59,
+   "time": 2.875
+  },
+  {
+   "sound": "step-hard-shoe",
+   "shot": "wide",
+   "frame": 60,
+   "time": 2.917
+  },
+  {
+   "sound": "step-hard-shoe",
+   "shot": "wide",
+   "frame": 72,
+   "time": 3.417
+  },
+  {
+   "sound": "cloth",
+   "shot": "wide",
+   "frame": 78,
+   "time": 3.667
+  },
+  {
+   "sound": "step-soft-wood",
+   "shot": "wide",
+   "frame": 98,
+   "time": 4.5
+  },
+  {
+   "sound": "step-hard-shoe",
+   "shot": "wide",
+   "frame": 57,
+   "time": 2.792
+  },
+  {
+   "sound": "step-soft-wood",
+   "shot": "wide",
+   "frame": 57,
+   "time": 2.792
+  },
+  {
+   "sound": "step-hard-shoe",
+   "shot": "wide",
+   "frame": 89,
+   "time": 4.125
+  },
+  {
+   "sound": "step-soft-wood",
+   "shot": "wide",
+   "frame": 89,
+   "time": 4.125
+  },
+  {
+   "sound": "step-hard-shoe",
+   "shot": "arrive",
+   "frame": 135,
+   "time": 6.042
+  },
+  {
+   "sound": "step-soft-wood",
+   "shot": "arrive",
+   "frame": 135,
+   "time": 6.042
+  },
+  {
+   "sound": "step-hard-shoe",
+   "shot": "wide",
+   "frame": 41,
+   "time": 2.125
+  },
+  {
+   "sound": "step-soft-wood",
+   "shot": "wide",
+   "frame": 41,
+   "time": 2.125
+  },
+  {
+   "sound": "step-hard-shoe",
+   "shot": "wide",
+   "frame": 71,
+   "time": 3.375
+  },
+  {
+   "sound": "step-soft-wood",
+   "shot": "wide",
+   "frame": 71,
+   "time": 3.375
+  },
+  {
+   "sound": "step-hard-shoe",
+   "shot": "arrive",
+   "frame": 105,
+   "time": 4.792
+  },
+  {
+   "sound": "step-soft-wood",
+   "shot": "arrive",
+   "frame": 105,
+   "time": 4.792
+  },
+  {
+   "sound": "skirt",
+   "shot": "wide",
+   "frame": 12,
+   "time": 0.917
+  },
+  {
+   "sound": "skirt",
+   "shot": "wide",
+   "frame": 27,
+   "time": 1.542
+  },
+  {
+   "sound": "skirt",
+   "shot": "wide",
+   "frame": 42,
+   "time": 2.167
+  },
+  {
+   "sound": "skirt",
+   "shot": "wide",
+   "frame": 57,
+   "time": 2.792
+  },
+  {
+   "sound": "skirt",
+   "shot": "wide",
+   "frame": 72,
+   "time": 3.417
+  },
+  {
+   "sound": "skirt",
+   "shot": "wide",
+   "frame": 87,
+   "time": 4.042
+  },
+  {
+   "sound": "skirt",
+   "shot": "wide",
+   "frame": 102,
+   "time": 4.667
+  },
+  {
+   "sound": "skirt",
+   "shot": "arrive",
+   "frame": 117,
+   "time": 5.292
+  },
+  {
+   "sound": "skirt",
+   "shot": "arrive",
+   "frame": 132,
+   "time": 5.917
+  },
+  {
+   "sound": "cloth",
+   "shot": "arrive",
+   "frame": 146,
+   "time": 6.5
+  },
+  {
+   "sound": "cup",
+   "shot": "cup",
+   "frame": 172,
+   "time": 7.583
+  },
+  {
+   "sound": "cloth",
+   "shot": "cup",
+   "frame": 194,
+   "time": 8.5
+  },
+  {
+   "sound": "skirt",
+   "shot": "will_sees",
+   "frame": 222,
+   "time": 9.667
+  },
+  {
+   "sound": "breath-scared",
+   "shot": "cup",
+   "frame": 206,
+   "time": 9.0
+  },
+  {
+   "sound": "cloth",
+   "shot": "two",
+   "frame": 350,
+   "time": 15.0
+  },
+  {
+   "sound": "chair take",
+   "shot": "two",
+   "frame": 351,
+   "time": 15.042
+  },
+  {
+   "sound": "cup touch",
+   "shot": "two",
+   "frame": 368,
+   "time": 15.75
+  },
+  {
+   "sound": "cup lifts",
+   "shot": "two",
+   "frame": 379,
+   "time": 16.208
+  },
+  {
+   "sound": "cloth",
+   "shot": "two",
+   "frame": 392,
+   "time": 16.75
+  },
+  {
+   "sound": "sip",
+   "shot": "drink",
+   "frame": 418,
+   "time": 17.833
+  },
+  {
+   "sound": "swallow",
+   "shot": "drink",
+   "frame": 449,
+   "time": 19.125
+  },
+  {
+   "sound": "breath",
+   "shot": "drink",
+   "frame": 456,
+   "time": 19.417
+  },
+  {
+   "sound": "cup",
+   "shot": "ina_good",
+   "frame": 470,
+   "time": 20.0
+  },
+  {
+   "sound": "cloth",
+   "shot": "ina_good",
+   "frame": 482,
+   "time": 20.5
+  },
+  {
+   "sound": "wood-crack",
+   "shot": "will_just",
+   "frame": 500,
+   "time": 21.25
+  },
+  {
+   "sound": "breath",
+   "shot": "arrive",
+   "frame": 122,
+   "time": 5.5
+  },
+  {
+   "sound": "breath",
+   "shot": "two",
+   "frame": 362,
+   "time": 15.5
+  },
+  {
+   "sound": "breath",
+   "shot": "will_just",
+   "frame": 502,
+   "time": 21.333
+  },
+  {
+   "sound": "breath",
+   "shot": "ina_smile",
+   "frame": 581,
+   "time": 24.625
+  },
+  {
+   "sound": "breath",
+   "shot": "salt",
+   "frame": 650,
+   "time": 27.5
+  },
+  {
+   "sound": "breath",
+   "shot": "arrive",
+   "frame": 116,
+   "time": 5.25
+  },
+  {
+   "sound": "breath",
+   "shot": "cup",
+   "frame": 183,
+   "time": 8.042
+  },
+  {
+   "sound": "breath",
+   "shot": "two",
+   "frame": 346,
+   "time": 14.833
+  },
+  {
+   "sound": "breath",
+   "shot": "salt",
+   "frame": 609,
+   "time": 25.792
+  },
+  {
+   "sound": "breath-scared",
+   "shot": "salt",
+   "frame": 640,
+   "time": 27.083
+  },
+  {
+   "sound": "voice i2",
+   "shot": "ina_what",
+   "frame": 264,
+   "time": 11.417
+  },
+  {
+   "sound": "voice w4",
+   "shot": "will_nothing",
+   "frame": 302,
+   "time": 13.0
+  },
+  {
+   "sound": "voice i3",
+   "shot": "ina_good",
+   "frame": 468,
+   "time": 19.917
+  },
+  {
+   "sound": "voice w5",
+   "shot": "will_just",
+   "frame": 516,
+   "time": 21.917
+  },
+  {
+   "sound": "voice over w7",
+   "shot": "salt",
+   "frame": 606,
+   "time": 25.667
+  }
+ ]
+}

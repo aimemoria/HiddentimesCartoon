@@ -48,4 +48,4 @@ OUT['w5']=dict(kind='frock',v=7,fab=dict(shirt=_c,
  trousers=V('suiting7','suiting',(.015,.0115,.0095),(.058,.046,.037),flecks=(((.170,.140,.108),.86,460,.6),((.012,.010,.009),.76,380,.6))),
  kerchief=V('burgundy7','silk',(.040,.006,.011),(.092,.015,.024))))
 _t=lambda n,**k:V(n,'linen',(.0065,.030,.033),(.026,.078,.079),**k)
-OUT['i5']=dict(OUT['i5'],v=7,stole=False,_n=168,shl=.345,sht=.085,brooch=True,cameo=(.45,.33,.20),fab=dict(bodice=_t('tealweave'),skirt=_t('tealskirt7',stitch=(.232,.238)),collar=V('lace7','lace',(.62,.53,.40),(.80,.72,.58)),shawl=V('paisley7','paisley',(.120,.040,.015),(.250,.096,.038),flecks=((.045,.018,.012),(.40,.20,.085),(.085,.065,.050)))))
+OUT['i5']=dict(OUT['i5'],v=7,stole=False,_n=168,sleeve=.003,shl=.345,sht=.085,brooch=True,cameo=(.45,.33,.20),fab=dict(bodice=_t('tealweave'),skirt=_t('tealskirt7',stitch=(.232,.238)),collar=V('lace7','lace',(.62,.53,.40),(.80,.72,.58)),shawl=V('paisley7','paisley',(.120,.040,.015),(.250,.096,.038),flecks=((.045,.018,.012),(.40,.20,.085),(.085,.065,.050)))))

@@ -106,6 +106,13 @@ be=[e for e,c in ed.items() if c==1];cnt=np.bincount(wp);LV=[]
 for lower in(True,False):
     st_=set(i for e in be for i in e if (side[i]==3)==lower and cnt[wp[i]]>1 and abs(z[i]-lz[i])<.0006 and x0-.001<x[i]<x1+.001 and y[i]<LT[13][1]+.03);v=np.array(sorted(st_,key=lambda i:x[i]));LV.append(v[np.r_[True,np.diff(x[v])>1e-6]])
 print('lip edge points lower/upper',[len(v) for v in LV])
+# closed-mouth actions carry both lips together, so no gap can open at the corners
+_lp=np.r_[LV[0],LV[1]];_dl,_nl=cKDTree(P[LV[0]][:,[0,2]]).query(P[:,[0,2]]);_fa=np.exp(-(_dl/.0035)**2)*(y<LT[13][1]+.03)
+for k_ in SH:
+    if k_.startswith(('mouthSmile','mouthStretch','mouthFrown','mouthDimple','mouthPress','cheekSquint','noseSneer','mouthLeft','mouthRight')):
+        a_=np.stack([np.interp(x,x[LV[0]],SH[k_][LV[0]][:,i]) for i in range(3)],1);b_=np.stack([np.interp(x,x[LV[1]],SH[k_][LV[1]][:,i]) for i in range(3)],1);h_=(a_-b_)*.5*_fa[:,None];lw=low[:,None]
+        SH[k_]=SH[k_]+np.where(lw,-h_,h_)
+    if k_.startswith('eyeWide'):SH[k_]=SH[k_]*.68
 eP,eU,eF,eD,eN,eM=[],[],[],{k:[] for k in SH},[],[];off=0
 for v,sgn in zip(LV,(-1,1)):
     cd=np.where((side[:len(P)]==3)==(sgn<0))[0];cd=cd[np.abs(z[cd]-cz)<.02];cd=cd[y[cd]<LT[13][1]+.03];redv=cd[cKDTree(P[cd]).query(P[v]*[1,1,1]+np.stack([-(P[v][:,0]-xc)*.10,0*v,sgn*-.0030*np.clip((1-np.abs(t[v]))/.35,.15,1)],1))[1]]
@@ -118,7 +125,7 @@ for v,sgn in zip(LV,(-1,1)):
 m0,m1=len(LV[0]),len(LV[1]);nr=len(rows);lo=np.concatenate(eP)[(nr-1)*m0:nr*m0];hi=np.concatenate(eP)[nr*m0+(nr-1)*m1:nr*m0+nr*m1];N_=48;g=np.linspace(0,1,N_)
 def rs(A_,v):u=(x[v]-x[v][0])/(x[v][-1]-x[v][0]);return np.stack([np.interp(g,u,A_[:,k]) for k in range(A_.shape[1])],1)
 lo,hi=rs(lo,LV[0]),rs(hi,LV[1]);ringP=np.r_[hi,lo[::-1]];up_=np.r_[np.ones(N_),-np.ones(N_)];ce_=np.sin(np.pi*np.r_[g,g[::-1]])**.6;KD={k_:np.r_[rs(SH[k_][LV[1]],LV[1]),rs(SH[k_][LV[0]],LV[0])[::-1]] for k_ in SH};c3=ringP.mean(0);R0=off
-for j,(dy_,dz_,sx) in enumerate(((0,0,1.),(.004,.005,1.02),(.010,.010,1.08),(.018,.013,1.12),(.028,.013,1.08),(.040,.009,.92),(.050,.002,.60),(.054,-.006,.12))):
+for j,(dy_,dz_,sx) in enumerate(((0,0,1.),(.004,.004,.99),(.010,.009,.97),(.018,.012,.95),(.028,.012,.91),(.040,.009,.80),(.050,.002,.60),(.054,-.006,.12))):
     q=ringP.copy();q[:,1]+=dy_;q[:,2]+=up_*dz_*(.35+.65*ce_);q[:,0]=xc+(q[:,0]-xc)*sx
     if j==7:q[:,2]=c3[2]+(q[:,2]-c3[2])*.1
     eP.append(q);eU.append(np.zeros((2*N_,2)));eN.append(np.stack([-(q[:,0]-xc)/.03,-.5+0*up_,-up_],1)/1.5);fd=1-sm(np.array(j/5.))
@@ -129,6 +136,8 @@ for k_ in list(D):
 import cv2;from matplotlib.path import Path
 img=cv2.imread(f'/root/af/{w}_basecolor.png').astype(np.float32);H_=img.shape[0];sam=lambda I:I[np.clip(((1-D['UV'][:,1])*H_).astype(int),0,H_-1),np.clip((D['UV'][:,0]*H_).astype(int),0,H_-1)]
 lum=sam(cv2.GaussianBlur(img,(0,0),2)).mean(1);fc=np.median(lum[(np.linalg.norm(P-LT[205],axis=1)<.012)|(np.linalg.norm(P-LT[425],axis=1)<.012)]);print('skin brightness',fc);sk=sm((lum/fc-.52)/.25)
+lb_=sam(cv2.GaussianBlur(cv2.dilate(img,np.ones((9,9))),(0,0),9)).mean(1);tn_=sm((np.maximum(lum,lb_)/fc-.40)/.16)   # skin, not hair: evened out over a small neighbourhood
+_k=cKDTree(P);_q=np.arange(0,n,7);_m=cKDTree(P[_q]);_d,_i=_m.query(P,k=24);tn_=tn_[_q][_i].mean(1);tn_=sm((tn_-.25)/.5)
 OL=[61,185,40,39,37,0,267,269,270,409,291,375,321,405,314,17,84,181,91,146];lp=LT[OL][:,[0,2]];ins_=Path(lp).contains_points(P[:,[0,2]]);dl=cKDTree(curve(np.r_[lp,lp[:1]],300)[0]).query(P[:,[0,2]])[0];lips=np.where(ins_,1,1-sm(dl/.0025))*(y<yF+.05)
 eb=np.minimum(rim,9);eo=sm((eb-.003)/.006);nb_=(LT[98][2]+LT[327][2])/2;cz_=(LT[61][2]+LT[291][2])/2;ez=(EC['L'][2]+EC['R'][2])/2;dp=y-yF;ax=np.abs(x-xm)
 zl_=np.interp(dp,[.012,.028,.042,.060,.085,.110],[nb_-.001,nb_-.004,cz_+.006,cz_+.016,ez-.030,ez-.012]);bd=sm((zl_-z)/.012+.25)*(1-sm((chin[2]-.030-z)/.022))*(1-sm((dp-.105)/.015))*(1-lips)*sk
@@ -136,6 +145,6 @@ bd*=1-.55*ga(ax,.006)*ga(z-(nb_-.004),.007);bd*=1-.6*ga(ax-.020,.009)*ga(z-(cz_-
 fo=sm((z-(ez+.030))/.012)*(1-sm((ax-.045)/.015))*(dp<.06)*sk;fl_=np.clip(ga(np.hypot(ax-.038,z-(ez-.028)),.022)+.8*ga(np.hypot(ax,(z-LT[1][2])),.013),0,1)*sk
 fr_=np.clip(ga(np.hypot((ax-.026)/1.25,z-(ez-.022)),.022)+.8*ga(np.hypot(ax/1.3,z-(LT[1][2]+.014)),.018),0,1)*sk*eo
 cf_=ga(np.hypot(ax-(np.abs(LT[263][0]-xm)+.008),z-ez),.011)*sk;po=sk*eo*(1-lips)*(.45+.55*np.clip(ga(np.hypot(ax-.030,z-(ez-.030)),.026)+ga(np.hypot(ax,z-LT[1][2]),.017),0,1))
-pad=lambda a:np.r_[a].astype(np.float32);D.update(M_beard=pad(bd),M_fore=pad(fo),M_flush=pad(fl_),M_freck=pad(fr_),M_crow=pad(cf_),M_pore=pad(po),M_skin=pad(sk*eo*(1-lips)))
+pad=lambda a:np.r_[a].astype(np.float32);D.update(M_beard=pad(bd),M_fore=pad(fo),M_flush=pad(fl_),M_freck=pad(fr_),M_crow=pad(cf_),M_pore=pad(po),M_skin=pad(sk*eo*(1-lips)),M_tone=pad(np.where(side[:len(x)]>0,np.where(side[:len(x)]<3,0,1),1)*tn_*(1-.45*lips)))
 np.savez(f'out/{w}_head2.npz',**D,**{'S_'+k:v.astype(np.float32) for k,v in SH.items()},**{'X_'+k:np.concatenate(v).astype(np.float32) for k,v in eD.items()},inP=np.concatenate(eP),inU=np.concatenate(eU),inN=np.concatenate(eN),inF=np.array(eF),inM=np.array(eM))
 print('saved',w,len(SH),{k:round(float(np.linalg.norm(v,axis=1).max()*1e3),1) for k,v in SH.items() if k.endswith('Left') or k in('jawOpen','browInnerUp','mouthPucker')},'finite',all(np.isfinite(v).all() for v in SH.values()))

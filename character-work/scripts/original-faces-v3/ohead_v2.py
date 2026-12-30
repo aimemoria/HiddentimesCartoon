@@ -1,6 +1,7 @@
 """puts the untouched original head, with its movement, on a dressed character. use: h=head.attach(who)"""
 import sys;sys.path[:0]=['/root/of','/root/v6'];import bpy,numpy as np,bmesh
 from orig import FR,SRC
+TONE=(.755,.61,.475)   # Aime, Dec 30: a warmer, light brown skin for both; one tint for face, neck, ears and hands
 def attach(who):
     nm,k,dx,dy=FR[who];D=np.load(f'/root/of/out/{nm}_head2.npz');P,UV,NO,T,side=[D[x] for x in('P','UV','NO','T','side')]
     from human import EYE,SL
@@ -23,15 +24,20 @@ def attach(who):
         kb.data.foreach_set('co',(Y(AP)+d*k).ravel())
     for q in D.files:
         if q.startswith('M_'):a=me.attributes.new(q,'FLOAT','POINT');a.data.foreach_set('value',np.r_[D[q],np.zeros(len(AP)-n,np.float32)])
-    skinlayer(mt,nm,D['LT']);h['skin_detail']=1.
+    skinlayer(mt,nm,D['LT']);h['skin_detail']=1.;h['skin_tone']=1.
     h['gazeR']=[0.,0.,0.];h['gazeL']=[0.,0.,0.]
     b=bpy.data.objects[who+'_body'];names=[m.name if m else '' for m in b.data.materials];drop=[i for i,s in enumerate(SL) if s=='Face' or 'ye' in s or 'Iris' in s or 'Sclera' in s or 'Cornea' in s or 'Pupil' in s or 'lash' in s.lower()];print('SL',SL,'dropped',[SL[i] for i in drop])
     bm=bmesh.new();bm.from_mesh(b.data);bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.material_index in drop],context='FACES_ONLY');bm.to_mesh(b.data);bm.free()
+    for m in b.data.materials:
+        if m and m.name.split('_')[-1].split('.')[0] in('Torso','Arms','Legs','Nails'):
+            nt=m.node_tree;pb=[n for n in nt.nodes if n.type=='BSDF_PRINCIPLED'][0];l=pb.inputs['Base Color'].links
+            if l:q=l[0].from_socket;x=nt.nodes.new('ShaderNodeMix');x.data_type='RGBA';x.blend_type='MULTIPLY';x.inputs[0].default_value=1.;x.inputs[7].default_value=(TONE[0]*.90,TONE[1]*.97,TONE[2]*.93,1);nt.links.new(q,x.inputs[6]);nt.links.new(x.outputs[2],pb.inputs['Base Color'])
+    import tall;tall.apply(who)
     for x in('hair_shell','hair0','brows','lash','fuzz','stubble','beard'):
         if x in bpy.data.objects:bpy.data.objects.remove(bpy.data.objects[x])
     return h
 def mouthmat():   # wet, warm and dark, never black
-    m=bpy.data.materials.new('mouth_inside');m.use_nodes=True;b=m.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(.20,.045,.040,1);b.inputs['Roughness'].default_value=.45;b.inputs['Emission Color'].default_value=(.22,.046,.040,1);b.inputs['Emission Strength'].default_value=.5;return m
+    m=bpy.data.materials.new('mouth_inside');m.use_nodes=True;b=m.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(.20,.045,.040,1);b.inputs['Roughness'].default_value=.45;b.inputs['Emission Color'].default_value=(.22,.046,.040,1);b.inputs['Emission Strength'].default_value=.6;return m
 def eyemat(src,nm,s,E):
     m=src.copy();m.name=f'{nm}_eye{s}';nt=m.node_tree;N,L=nt.nodes,nt.links;pb=[n for n in N if n.type=='BSDF_PRINCIPLED'][0];bl=[l for l in L if l.to_socket==pb.inputs['Base Color']][0];base=bl.from_socket
     def mth(op,a,b=None):
@@ -94,7 +100,7 @@ def skinlayer(m,nm,LT):
         d=N.new('ShaderNodeVectorMath');d.operation='DISTANCE';L.new(raw,d.inputs[0]);d.inputs[1].default_value=tuple(float(q) for q in p);f=rg(M('ADD',d.outputs['Value'],M('MULTIPLY',M('SUBTRACT',fine,.5),r*.7)),r*1.15,r*.55);c=mix(c,cl,M('MULTIPLY',f,a));return f
     if man:sp=[spot(LT[50]*.62+LT[205]*.38,.00105,(.075,.030,.020),.88),spot(LT[425]*.5+LT[352]*.5,.00055,(.10,.045,.03),.7)]
     else:sp=[spot(LT[206]*.5+LT[207]*.5,.00080,(.10,.042,.026),.85),spot(LT[352]*.6+LT[280]*.4,.00050,(.14,.065,.04),.7)]
-    out=mix(bl,c,on);L.new(out,pb.inputs['Base Color'])
+    out=mix(mix(bl,c,on),TONE,M('MULTIPLY',at('skin_tone','OBJECT')['Fac'],at('M_tone')['Fac']),'MULTIPLY');L.new(out,pb.inputs['Base Color'])
     # relief
     ce=vor(520,f='DISTANCE_TO_EDGE')['Distance'];ln=M('MULTIPLY',rg(ce,.0,.10),1.);wv=noi(1,3,mp((14,14,520)))[0];cw=noi(1,3,mp((60,60,420)))[0]
     hh=M('ADD',M('MULTIPLY',pd,-1.0),M('MULTIPLY',M('MULTIPLY',ln,A['skin']),.28));hh=M('ADD',hh,M('MULTIPLY',M('MULTIPLY',rg(wv,.34,.47),A['fore']),.75 if man else .35));hh=M('ADD',hh,M('MULTIPLY',M('MULTIPLY',rg(cw,.36,.48),A['crow']),.8 if man else .4));hh=M('ADD',hh,M('MULTIPLY',M('MULTIPLY',md,A['skin']),1.1));hh=M('ADD',hh,M('MULTIPLY',sp[0],1.2))

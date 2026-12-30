@@ -302,6 +302,9 @@ def draped(who,bod,wz,cy):   # cloth that fell by itself (drape.py); its top fol
     r0=np.hypot(X[0,:,0],X[0,:,1]-cy);w=np.exp(-(np.linspace(0,1,k)/.10)**2)[:,None];dr=(rb+.0025-r0)*w;X[:,:,0]+=np.cos(th)*dr;X[:,:,1]+=np.sin(th)*dr
     for _ in range(2):X[1:-1]=.5*X[1:-1]+.25*(X[2:]+X[:-2]);X=.6*X+.2*(np.roll(X,1,1)+np.roll(X,-1,1))
     X[:,:,2]=X[:,:,2]+(wz+.012-X[0,:,2].mean())*np.exp(-(np.linspace(0,1,k)/.2)**2)[:,None]
+    u=np.linspace(0,1,k)[:,None];zt=X[0,:,2].mean();X[:,:,2]=zt-(zt-X[:,:,2])*(zt-.062)/(zt-X[-1,:,2].mean());c0=np.array([0,cy]);v=X[:,:,:2]-c0;r=np.hypot(v[...,0],v[...,1]);m=r.copy()   # fuller folds and a wider sweep toward the hem
+    for _ in range(500):m=.5*m+.25*np.roll(m,1,1)+.25*np.roll(m,-1,1)
+    g_=sm(np.array((u-.10)/.6));q=(m*(1+.26*u**2.2)+(r-m)*(1+.75*g_))/r;X[:,:,:2]=c0+v*q[...,None]
     g=grid('skirt',X);g['shaped']=1;return g
 def deepskirt(bod,wz,cy,fit,n=720,k=120):   # few deep, rounded folds that grow from the gathers at the waist to a wide hem
     t=tree_of(bod);th=np.linspace(0,2*np.pi,n,endpoint=False);D=np.stack([np.cos(th),np.sin(th),0*th],1);c=np.array([0,cy,0]);rb=[]
@@ -378,7 +381,7 @@ def stole(bod,skirt,W,rig,sk,G,fit):   # a long wool shawl worn low: round the b
 def sprig(o,s,m,ex):   # a leafy sprig embroidered above the cuff
     a,u=sleeve_end(o,s);t=tree_of(o);d=Vector((s*.62,-.70,.35));u=Vector(u);d=(d-u*d.dot(u)).normalized();v=u.cross(d);L_=[]
     def on(x,y):
-        c=Vector(a)+u*x+d*.0;ang=y/.036;dr=d*np.cos(ang)+v*np.sin(ang);h=t.ray_cast(c+dr*.12,-dr,.12);return np.array(h[0]+h[1]*.0072) if h[0] else None
+        c=Vector(a)+u*x+d*.0;ang=y/.036;dr=d*np.cos(ang)+v*np.sin(ang);h=t.ray_cast(c+dr*.12,-dr,.12);return np.array(h[0]+h[1]*.0037) if h[0] else None
     def line(Q):
         q=[on(*p) for p in Q];q=[k for k in q if k is not None]
         if len(q)>2:L_.append(np.array(q))
@@ -409,7 +412,7 @@ def straightleg(o,W):   # tailored legs: an even taper from thigh to ankle, a pr
         zs=np.linspace(.10,.78,30);C_=[];Rb=[]
         for z in zs:q=B[(B[:,0]*s>.0)&(np.abs(B[:,2]-z)<.02)&(np.abs(B[:,0])<.30)&(np.abs(B[:,1])<.35)];C_.append([(q[:,0].max()+q[:,0].min())/2,(q[:,1].max()+q[:,1].min())/2]);Rb.append([np.ptp(q[:,0])/2,np.ptp(q[:,1])/2])
         C_,Rb=np.array(C_),np.array(Rb);C_=np.stack([np.polyval(np.polyfit(zs,C_[:,k],2),zs) for k in(0,1)],1);m=(P[:,0]*s>0)&(P[:,2]<.80);i=np.nonzero(m)[0];z=P[i,2];c=np.stack([np.interp(z,zs,C_[:,k]) for k in(0,1)],1);v=P[i,:2]-c;a=np.arctan2(v[:,1],v[:,0]);t=np.clip((z-.085)/.60,0,1)
-        rx=.071+.023*t;ry=.082+.019*t;rx=np.maximum(rx,np.interp(z,zs,Rb[:,0])+.008);ry=np.maximum(ry,np.interp(z,zs,Rb[:,1])+.008);r_=1/np.sqrt((np.cos(a)/rx)**2+(np.sin(a)/ry)**2)
+        rx=.063+.027*t;ry=.073+.026*t;rx=np.maximum(rx,np.interp(z,zs,Rb[:,0])+.008);ry=np.maximum(ry,np.interp(z,zs,Rb[:,1])+.008);r_=1/np.sqrt((np.cos(a)/rx)**2+(np.sin(a)/ry)**2)
         for a0 in(-np.pi/2,np.pi/2):r_+=.0055*np.exp(-(np.angle(np.exp(1j*(a-a0)))/.16)**2)*sm((.74-z)/.2)
         r_+=.0042*np.sin((z-.09)*95+1.6*np.sin(a+s))*np.exp(-((z-.13)/.055)**2)*(.6-.4*np.sin(a))+.0035*np.sin((z-.50)*70+2*a)*np.exp(-((z-.50)/.06)**2)*np.clip(np.sin(a),0,1)+.002*np.sin(z*23+3*a+s)
         w=sm((.78-z)/.16);n_=np.stack([np.cos(a),np.sin(a)],1)*r_[:,None];P[i,:2]=c+v*(1-w[:,None])+n_*w[:,None]
@@ -459,10 +462,13 @@ def accessories(who,W,gar):
             for i in np.nonzero(w_>.01)[0]:
                 d=P[i,:2]-cq;rr=np.linalg.norm(d);d/=rr;h=tt_.ray_cast(Vector((*(cq+d*.6),min(P[i,2],1.0))),Vector((-d[0],-d[1],0)),.6)
                 if h[0]:P[i,:2]=cq+d*(rr*(1-w_[i])+(np.linalg.norm(np.array(h[0])[:2]-cq)+.0012)*w_[i])
+            if fit.get('v')==7:   # the front edge runs straight down into the skirts
+                for s in(1,-1):
+                    m_=(P[:,0]*s>.03)&(P[:,0]*s<.20)&(P[:,1]<.03)&(P[:,2]<1.17);zs=np.linspace(.96,1.16,21);e_=np.array([min((P[m_&(np.abs(P[:,2]-a)<.010),0]*s).min(initial=.2),.12) for a in zs]);e_=np.where(e_>=.12,.064,e_);x_=P[m_,0]*s;ez_=np.interp(P[m_,2],zs,e_);P[m_,0]=s*(x_-(ez_-.063)*np.clip(1-(x_-ez_)/.10,0,1))
             jo.data.vertices.foreach_set('co',P.ravel());jo.data.update();smooth_zone(jo,lambda P:sm((1.08-P[:,2])/.05)*sm((P[:,2]-1.0)/.02)*(np.abs(P[:,0])<.24),10)
         if 'tails' in gar:   # the shirt's sleeves are hidden by the coat except at the cuffs, so only the visible cloth is kept
             smooth_zone(gar['jacket'][0],lambda P:sm((P[:,1]-.09)/.05)*sm((.23-np.abs(P[:,0]))/.05)*sm((P[:,2]-1.05)/.05)*sm((1.56-P[:,2])/.05),60)
-            for so_,yb in((gar['shirt'][0],.06),(gar['vest'][0],.075)):b=bmesh.new();b.from_mesh(so_.data);bmesh.ops.delete(b,geom=[q for q in b.faces if (lambda c:(abs(c.x)>.150) or (c.y>yb and c.z>1.0 and c.z<1.57 and abs(c.x)<.26) or (so_.name=='vest' and (c.z<.95 or (c.z>1.40 and abs(c.x)>.095-.35*max(0,c.z-1.42)))))(q.calc_center_median())],context='FACES');b.to_mesh(so_.data);b.free();so_.data.update()
+            for so_,yb in((gar['shirt'][0],.06),(gar['vest'][0],.075)):b=bmesh.new();b.from_mesh(so_.data);bmesh.ops.delete(b,geom=[q for q in b.faces if (lambda c:(abs(c.x)>.150) or (c.y>yb and c.z>1.0 and c.z<1.57 and abs(c.x)<.26) or (so_.name=='vest' and (c.z<.95 or (c.z>1.40 and abs(c.x)>(.082-.12*max(0,c.z-1.44) if fit.get('v')==7 else .095-.35*max(0,c.z-1.42))) or (fit.get('v')==7 and c.z>1.24 and abs(c.x)>.092))))(q.calc_center_median())],context='FACES');b.to_mesh(so_.data);b.free();so_.data.update()
         both=tree_of(*[gar[k][0] for k in('shirt','vest') if k in gar]);cy=.105;nm=f['kerchief']();n=160;th,P=ringpts(body,n,1.553+NK.get(who,0),.030,cy,cap=.078+.2*NK.get(who,0));D=np.stack([np.cos(th),np.sin(th),0*th],1)
         ph=np.linspace(0,2*np.pi,36,endpoint=False);G_=[]
         fr_=.62+.38*np.exp(-(np.angle(np.exp(1j*(th+np.pi/2)))/.45)**2)
@@ -501,7 +507,7 @@ def accessories(who,W,gar):
         if 'vest' in gar:
             vt=tree_of(gar['vest'][0]);vm=gar['vest'][1]
             for s in(1,-1):
-                ex.append(lapel(vt,s,(.078,1.505+.5*NK.get(who,0)),(.004,1.262),.036,vm))
+                ex.append(lapel(vt,s,(.055,1.455),(.004,1.262),.030,vm,.0025,False) if fit.get('v')==7 else lapel(vt,s,(.078,1.505+.5*NK.get(who,0)),(.004,1.262),.036,vm))
                 ex.append(patch(vt,s*.078,1.085,.072,.015,vm,.004,s*.10));ex.append(patch(vt,s*.080,1.265,.055,.012,vm,.004,s*.12)) if s>0 else None
             for z in(1.235,1.185,1.135,1.085,1.04):
                 h=vt.ray_cast(Vector((.004,-.5,z)),FR)
@@ -516,7 +522,7 @@ def accessories(who,W,gar):
         if 'jacket' in gar:
             jt=tree_of(gar['jacket'][0]);jm=gar['jacket'][1]
             for s in(1,-1):
-                (tailored(jt,s,jm,mat('coatthread',(.004,.004,.011),.8)[0],ex) if fit.get('v')==7 else ex.append(lapel(jt,s,(.074,1.505+.8*NK.get(who,0)),(.063,1.165),.104,jm,.0100)));kt=tree_of(gar['jacket'][0],gar['tails'][0]) if 'tails' in gar else jt
+                (tailored(jt,s,jm,mat('coatthread',(.004,.004,.011),.8)[0],ex,.020) if fit.get('v')==7 else ex.append(lapel(jt,s,(.074,1.505+.8*NK.get(who,0)),(.063,1.165),.104,jm,.0100)));kt=tree_of(gar['jacket'][0],gar['tails'][0]) if 'tails' in gar else jt
                 ex.append(patch(kt,s*.150,1.000,.100,.040,jm,.007,-s*.10))
                 for x_,z in((.098,1.138),(.102,1.065),(.106,.985)):
                     h=kt.ray_cast(Vector((s*x_,-.5,z)),FR)
@@ -567,7 +573,7 @@ def accessories(who,W,gar):
             for _ in range(6):row=.5*row+.25*np.roll(row,1,0)+.25*np.roll(row,-1,0)
             rows.append(np.c_[row,Z])
         g=grid('waistband',np.array(rows));finish(g,dm,.0018,1);ex.append(g);cr=mat('cord',(.007,.026,.029),.7)[0];ex.append(shoes.tubes('waist_cord',[np.r_[rows[-1],rows[-1][:1]]+[0,0,.0005]+np.r_[u,u[:1]]*.0022],.0020,cr,8));bt=tree_of(gar['bodice'][0],g)
-        ex+=cuffs(gar['bodice'][0],dm,.050,.0050,.0025);ex+=cuffs(gar['bodice'][0],lm,-.012,-.001,.0,.0);em=mat('embroidery',(.052,.036,.020),.55)[0]
+        ex+=cuffs(gar['bodice'][0],dm,.050,.0050,.0025);ex+=cuffs(gar['bodice'][0],lm,-.012,-.001,.0,.0);em=mat('embroidery',(.40,.25,.095),.55)[0]
         for s in(1,-1):sprig(gar['bodice'][0],s,em,ex)
     else:
         g=grid('waistband',np.array([ub]+[T+u*o_+np.stack([0*dip,-dip*.10,z-dip*(k>0)],1) for k,(o_,z) in enumerate(((.003,.015),(.0045,.009),(.0052,-.010),(.0046,-.016),(-.004,-.015)))]));finish(g,wm,.0,2);ex.append(g)
