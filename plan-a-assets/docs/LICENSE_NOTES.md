@@ -1,0 +1,6 @@
+# Licensing and provenance
+- Grab3D source GLBs: advertised CC0 for both [male](https://grab3d.com/models/characters/man-base-character/) and [female](https://grab3d.com/models/characters/woman-base-character/). Their original binary files are included. Preserve source URLs. Character wardrobe prototype and scripts were created for this project using those bases. The source bodies are not exclusive to us; CC0 makes them reusable by others.
+- Blender Studio Rain/Snow are suggestions under CC BY: if any files or derived assets are actually included later, retain the exact credit on their creator pages and note changes. None of those source rig files are present in this package.
+- Sketchfab candidates are source links; no raw clothing asset included. Follow individual CC BY license and author credit requirements, document modifications and check actual upstream rights (e.g. Character Creator).
+- Rokoko, Mixamo, Handz: no raw third-party animation or pose files included. Verify specific licenses before adding raw files to a shared repository or software product. Permission to render an animation commercially does not necessarily permit distributing the source asset as part of a product.
+- Keep the GitHub repository private for project scripts/designs, not as a method of bypassing a license.

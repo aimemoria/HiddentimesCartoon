@@ -1,0 +1,28 @@
+{
+  "characters/source/Ina_approved_source.glb": {
+    "parts": [
+      "asset-parts/Ina_approved_source.glb.part000",
+      "asset-parts/Ina_approved_source.glb.part001"
+    ],
+    "size": 12902608,
+    "sha256": "ea49ef6644dfcaa503b2e009f37b43cf6b2069501201552dc10a5b5ab1fc8bfa"
+  },
+  "characters/wardrobe-draft/Will_1851_draft.blend": {
+    "parts": [
+      "asset-parts/Will_1851_draft.blend.part000",
+      "asset-parts/Will_1851_draft.blend.part001",
+      "asset-parts/Will_1851_draft.blend.part002"
+    ],
+    "size": 20416013,
+    "sha256": "70dbeab41a99ea25d8954eb8c6f098d595eb90db2074b25b5012b6b53ccd8b69"
+  },
+  "characters/wardrobe-draft/Ina_1851_draft.blend": {
+    "parts": [
+      "asset-parts/Ina_1851_draft.blend.part000",
+      "asset-parts/Ina_1851_draft.blend.part001",
+      "asset-parts/Ina_1851_draft.blend.part002"
+    ],
+    "size": 21139942,
+    "sha256": "e8227fab3e9a47e67d56e74c2e552ca098f7f9180e324b41c27edcc99d7c1427"
+  }
+}
