@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.blend1
+*.log
+data/outfits-v7/*_complete.blend

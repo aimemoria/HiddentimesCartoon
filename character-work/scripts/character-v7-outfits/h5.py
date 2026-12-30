@@ -1,0 +1,13 @@
+import sys;sys.path.insert(0,'/root/v7');import bpy,time,bmesh
+bpy.ops.wm.read_factory_settings(use_empty=True)
+from human import *;from studio import *;import srchair
+who=sys.argv[1];K=float(sys.argv[2]);spp=int(sys.argv[3]);views=sys.argv[4];ex=eval(sys.argv[5]) if len(sys.argv)>5 else {};o,S,W=make(who,True)
+for k in o.data.shape_keys.key_blocks[1:]:
+    k.slider_max=2;k.value=sum(v for q,v in ex.items() if k.name in(q,q+'Left',q+'Right'))
+nz=S.neck-.035;kb=np.zeros(N*3);o.shape_key_add(name='mix',from_mix=True).data.foreach_get('co',kb);o.shape_key_clear();o.data.vertices.foreach_set('co',kb)
+b=bmesh.new();b.from_mesh(o.data);bmesh.ops.delete(b,geom=[f for f in b.faces if f.calc_center_median().z<nz or abs(f.calc_center_median().x)>.105],context='FACES');b.to_mesh(o.data);b.free();h=srchair.hair(who,W);import strands;from hair import curves,hairmat,lashes;curves('hs',strands.strands(h,who),.00016,.00004,hairmat('hair',*CFG[who]['hairc'],rough=.42));o2=bpy.data.objects[who+'_body']
+P=W[(np.abs(W[:,2]-nz-.02)<.012)&(np.abs(W[:,0])<.12)];c0=(P.min(0)+P.max(0))/2;a,bb=(P.max(0)-P.min(0))[:2]/2
+th=np.linspace(0,6.2832,97)[:-1];rows=[(1.04,.018),(1.08,.020),(1.22,-.005),(1.75,-.035),(2.35,-.085),(2.5,-.25)];V=[(c0[0]+a*k*np.cos(t),c0[1]+bb*k*np.sin(t)*(1 if k<1.5 else .8),nz+z) for k,z in rows for t in th];me=bpy.data.meshes.new('cape');me.from_pydata(V,[],[(i*96+j,i*96+(j+1)%96,(i+1)*96+(j+1)%96,(i+1)*96+j) for i in range(5) for j in range(96)]);q=bpy.data.objects.new('cape',me);bpy.context.scene.collection.objects.link(q);me.materials.append(mat('cloth',(.05,.055,.07),.9)[0]);me.polygons.foreach_set('use_smooth',[True]*len(me.polygons))
+z=W[EYE][:,2].mean();c=studio(z,spp);light('catch',(-.35,-1.5,z+.38),(0,0,z),2.2,.16,(1,.93,.84));s=1 if who[0]=='w' else -1
+tag=sys.argv[6] if len(sys.argv)>6 else ''
+for v in views:shot(c,{'0':(.70*s,-1.32,z),'1':(0,-1.5,z),'2':(1.45*s,-.35,z),'3':(-.6*s,1.4,z+.05)}[v],(0,.04,z-.025),105,(int(560*K),int(680*K)),f'/tmp/h_{who}_{v}{tag}.png')

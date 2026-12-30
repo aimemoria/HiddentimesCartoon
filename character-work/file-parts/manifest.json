@@ -1,0 +1,23 @@
+{
+ "data/outfits-v7/will_complete.blend": {
+  "size": 152278441,
+  "sha256": "3a6e3b71603a475901a5d02dedf32480a9da30a61ed14f4192a7411af888a942",
+  "parts": [
+   "will_complete.blend.part000",
+   "will_complete.blend.part001",
+   "will_complete.blend.part002",
+   "will_complete.blend.part003"
+  ]
+ },
+ "data/outfits-v7/ina_complete.blend": {
+  "size": 200935143,
+  "sha256": "da42621d8c156f6538d7bdacf323947143a3f7ab0ebb7cf78e00d92af450d513",
+  "parts": [
+   "ina_complete.blend.part000",
+   "ina_complete.blend.part001",
+   "ina_complete.blend.part002",
+   "ina_complete.blend.part003",
+   "ina_complete.blend.part004"
+  ]
+ }
+}
