@@ -44,14 +44,15 @@ else:
     leg('Left',L('LeftFoot')+[-.030,-.02,0],rv(0,0,6));leg('Right',L('RightFoot')+[.030,.01,0],rv(0,0,-4))
     q=np.array([v.co for v in bpy.data.objects['skirt'].data.vertices]);m=(abs(q[:,0])<.12)&(abs(q[:,2]-1.04)<.02);yf=q[m][:,1].min();print('skirt front y',yf.round(3))
     # folded hands: thumbs on top, right hand resting over the back of the left, wrists almost straight, elbows by the sides
-    hand('Left',np.array([.098,yf-.030,1.055]),(-.93,-.10,-.30),(.05,.95,-.30),(.22,.22,-1))
-    hand('Right',np.array([-.098,yf-.058,1.068]),(.93,-.06,-.30),(-.05,.95,-.30),(-.22,.22,-1))
+    # low, soft clasp: forearms nearly level, the right hand lies over the left, thumbs on top
+    hand('Left',np.array([.118,yf-.022,1.035]),(-.80,-.06,-.60),(.05,.96,-.16),(.40,.35,-1))
+    hand('Right',np.array([-.112,yf-.052,1.045]),(.80,-.02,-.60),(-.05,.96,-.16),(-.40,.35,-1))
 # --- fingers: open the baked bend to a small, uneven curve (OPENF = share of the baked bend that stays at each joint)
 OPENF=dict(Index=(.35,.22,.30),Middle=(.42,.28,.32),Ring=(.42,.30,.34),Pinky=(.40,.30,.34),Thumb=(.7,.6,.5));THC=np.radians(12 if who=='w2' else 6);R0={b:Z['dr'][i] for i,b in enumerate(dn)}
 def first(j):return dn[[k for k in range(len(dn)) if dm[k]==j][0]]
 def ortho(M):u,_,v=np.linalg.svd(M);return u@v
 def relR(b):return ortho(RB[b][:3,:3])@ortho(R0[b][:3,:3]).T
-CLOSE=dict(Index=.62,Ring=.55,Pinky=.62)      # how much of the gap to the middle finger is closed
+CLOSE=dict(Index=.62,Ring=.55,Pinky=.62) if who=='w2' else dict(Index=1.0,Ring=1.0,Pinky=1.05)      # how much of the gap to the middle finger is closed
 def openf(q,s,fn,k,cur,pr):return Ro.from_rotvec(Ro.from_matrix(pr.T@cur).as_rotvec()*OPENF[fn][k]).as_matrix()
 def seg0(q,s,fn):
     b=first(ix[f'{q}Hand{fn}1']);pr=relR(f'DEF-hand.{s}');M=pr@openf(q,s,fn,0,relR(b),pr);return M@ortho(R0[b][:3,:3])[:,1]

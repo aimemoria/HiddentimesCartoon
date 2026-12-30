@@ -15,18 +15,31 @@ import os;NARROW=float(os.environ.get('NARROW','1'))   # Aime, Dec 30: Will's fa
 def slimface(P,z0=1.50):   # the outer face and skull move in by 6.5 percent, eyes, nose and lips by about 2
     P=np.array(P,float);x=np.abs(P[:,0]);P[:,0]*=1-NARROW*sm((P[:,2]-z0)/.13)*(x<.2)*(.02+.045*sm((x-.030)/.045));return P
 CY=.066
+SH,EL,WR=np.array([.175,.098,1.305]),np.array([.245,.133,1.098]),np.array([.321,.095,.884])   # her left arm, as built
 def figure(P,kind='top'):
-    """Ina's figure under the dress (Aime, Dec 30): narrower waist, flat stomach, fuller hips and bust. Works on the finished clothes, so bodice, buttons, waistband, skirt and petticoat take one shape together. Arms and hands are left alone."""
+    """Ina's figure under the dress (Aime, Dec 30): defined waist, flat stomach, rounded hips and bust, soft shoulders and slim sleeves. Works on the finished clothes, so bodice, buttons, waistband, skirt and petticoat take one shape together. Hands are left alone."""
     P=np.array(P,float);x,y,z=P.T.copy();lo=kind=='skirt';G=lambda c,w:np.exp(-((z-c)/w)**2)
-    g=np.ones_like(x) if lo else 1-sm((np.abs(x)-.165)/.045)
-    r=np.maximum(np.hypot(x,y-CY),1e-6);cx,sy=x/r,(y-CY)/r
-    w=G(1.160,.075)*g;P[:,0]=x*(1-.115*w);P[:,1]=CY+(y-CY)*(1-.085*w)                      # waist
-    h=np.where(z>.975,G(.975,.088),G(.975,.42) if lo else G(.975,.2))*g*(sm((r-.05)/.06))          # hips: out from the waist, then the skirt simply falls from the widest place
-    P[:,0]+=.044*h*np.sign(x)*np.abs(cx)**1.2;bk=np.clip(sy,0,1)**1.3;P[:,1]+=.046*h*bk                              # sides and back
-    f=np.clip(-sy,0,1);P[:,1]+=.010*G(1.055,.07)*f*g                                                              # flat stomach
+    if kind=='head':   # only the hidden shoulder edge of the head piece is tucked in under the dress; the face is untouched
+        v=(1-sm((z-1.50)/.06))*sm((abs(x)-.085)/.03);P[:,0]-=np.sign(x)*(abs(x)-.085)*.8*v;P[:,2]-=.02*v;return P
+    if not lo:   # sleeves lie closer to the arm; shoulders slope softly
+        sg=np.where(x<0,-1.,1.);Q=np.c_[abs(x),y,z]
+        def near(a,b):
+            t=np.clip(((Q-a)@(b-a))/((b-a)@(b-a)),0,1);c=a+t[:,None]*(b-a);return c,np.linalg.norm(Q-c,axis=1),t
+        c1,d1,t1=near(SH,EL);c2,d2,t2=near(EL,WR);one=d1<d2;c=np.where(one[:,None],c1,c2)
+        k=np.where(one,.23*(1-.45*t1),.127*(1-sm(t2/.75)));w=sm((abs(x)-.150)/.05)*(1-sm((np.where(one,d1,d2)-.10)/.05));Q=Q-(Q-c)*(k*w)[:,None]
+        Q[:,2]-=.018*sm((Q[:,0]-.10)/.09)*np.exp(-((z-1.44)/.07)**2);Q[:,0]-=.016*sm((abs(x)-.12)/.06)*sm((z-1.20)/.12)
+        if kind=='body':   # the body under the cloth stays well inside it
+            v=sm((abs(x)-.085)/.04)*sm((z-1.12)/.08);Q-=(Q-c)*(.16*w)[:,None];Q[:,2]-=.012*v*np.exp(-((z-1.43)/.09)**2);Q[:,0]-=.012*v;Q[:,1]+=.010*v*np.where(y<.09,1,-1)*np.clip(abs(y-.09)/.05,0,1)
+        P=np.c_[Q[:,0]*sg,Q[:,1:]];x,y,z=P.T.copy()
+    g=np.ones_like(x) if lo else 1-sm((np.abs(x)-.155)/.04)
+    r=np.maximum(np.hypot(x,y-CY),1e-6);sy=(y-CY)/r;cx=x/r
+    w=G(1.165,.070)*g;P[:,0]=x*(1-.13*w);P[:,1]=CY+(y-CY)*(1-.09*w)
+    h=np.where(z>.965,G(.965,.115),G(.965,.36))*g*sm((r-.05)/.06)                              # a round curve from waist to hip, then the skirt falls
+    P[:,0]+=.030*h*np.sign(x)*np.abs(cx)**1.4;P[:,1]+=.044*h*np.clip(sy,0,1)**1.4
+    f=np.clip(-sy,0,1);P[:,1]+=.012*G(1.055,.07)*f*g
     if not lo:
-        b=np.exp(-((np.abs(x)-.070)/.060)**2)*np.where(z>1.325,G(1.325,.085),G(1.325,.058))*sm((-(y-CY)-.02)/.05);P[:,1]-=.040*b;P[:,0]+=np.sign(x)*.006*b
-        u=np.exp(-((z-1.225)/.045)**2)*f*g;P[:,1]+=.006*u
+        b=np.exp(-((np.abs(x)-.068)/.056)**2)*np.where(z>1.325,G(1.325,.080),G(1.325,.055))*sm((-(y-CY)-.02)/.05);P[:,1]-=.044*b;P[:,0]+=np.sign(x)*.005*b
+        P[:,1]+=.008*np.exp(-((z-1.225)/.045)**2)*f*g
     return P
 def full(who):return (lambda P:warp(neck(waist(slimface(P),.055,1.13,.17),.024,.05))) if who[0]=='w' else (lambda P:neck(waist(slimface(P,1.47),.05,1.12,.13)))
 def apply(who):

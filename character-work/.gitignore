@@ -3,3 +3,4 @@ __pycache__/
 *.blend1
 *.log
 data/outfits-v7/*_complete.blend
+data/final-characters/*_final.blend

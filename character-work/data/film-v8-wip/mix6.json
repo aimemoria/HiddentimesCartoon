@@ -81,26 +81,26 @@
   {
    "sound": "step-hard-shoe",
    "shot": "wide",
-   "frame": 57,
-   "time": 2.792
+   "frame": 58,
+   "time": 2.833
   },
   {
    "sound": "step-soft-wood",
    "shot": "wide",
-   "frame": 57,
-   "time": 2.792
+   "frame": 58,
+   "time": 2.833
   },
   {
    "sound": "step-hard-shoe",
    "shot": "wide",
-   "frame": 89,
-   "time": 4.125
+   "frame": 93,
+   "time": 4.292
   },
   {
    "sound": "step-soft-wood",
    "shot": "wide",
-   "frame": 89,
-   "time": 4.125
+   "frame": 93,
+   "time": 4.292
   },
   {
    "sound": "step-hard-shoe",
@@ -141,14 +141,14 @@
   {
    "sound": "step-hard-shoe",
    "shot": "arrive",
-   "frame": 105,
-   "time": 4.792
+   "frame": 106,
+   "time": 4.833
   },
   {
    "sound": "step-soft-wood",
    "shot": "arrive",
-   "frame": 105,
-   "time": 4.792
+   "frame": 106,
+   "time": 4.833
   },
   {
    "sound": "skirt",

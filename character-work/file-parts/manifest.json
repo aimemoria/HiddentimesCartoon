@@ -1,23 +1,24 @@
 {
- "data/outfits-v7/will_complete.blend": {
-  "size": 152278441,
-  "sha256": "3a6e3b71603a475901a5d02dedf32480a9da30a61ed14f4192a7411af888a942",
+ "data/final-characters/will_final.blend": {
+  "size": 197862152,
+  "sha256": "02e1155966280b14317284409baabde13abc3c2872296b12f653964e3a2b697d",
   "parts": [
-   "will_complete.blend.part000",
-   "will_complete.blend.part001",
-   "will_complete.blend.part002",
-   "will_complete.blend.part003"
+   "will_final.blend.part000",
+   "will_final.blend.part001",
+   "will_final.blend.part002",
+   "will_final.blend.part003",
+   "will_final.blend.part004"
   ]
  },
- "data/outfits-v7/ina_complete.blend": {
-  "size": 200935143,
-  "sha256": "da42621d8c156f6538d7bdacf323947143a3f7ab0ebb7cf78e00d92af450d513",
+ "data/final-characters/ina_final.blend": {
+  "size": 199004613,
+  "sha256": "1b9b512afb0b21e9c0de27fa1d7a0c27b0308e0c19f4cc6930306a3c98792c9b",
   "parts": [
-   "ina_complete.blend.part000",
-   "ina_complete.blend.part001",
-   "ina_complete.blend.part002",
-   "ina_complete.blend.part003",
-   "ina_complete.blend.part004"
+   "ina_final.blend.part000",
+   "ina_final.blend.part001",
+   "ina_final.blend.part002",
+   "ina_final.blend.part003",
+   "ina_final.blend.part004"
   ]
  }
 }

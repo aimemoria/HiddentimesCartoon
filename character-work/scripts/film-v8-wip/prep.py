@@ -128,8 +128,8 @@ for o in list(ob):
 isH=lambda n:n.startswith(('DEF-hand','DEF-palm','DEF-f_','DEF-thumb'))
 HS={s_:(lambda w_:MF(w_[None])[0]-w_)(np.array(ad.bones['DEF-hand.'+s_].matrix_local)[:3,3].astype(float)) for s_ in 'LR'}
 # taller, longer neck: one map moves every surface, shape key and joint of the bound actor
-KIND=lambda n:'skirt' if n.split('.')[0] in('skirt','petticoat','collider') else 'top' if n.split('.')[0] not in('orig_head','boots','soles') and 'boot' not in n else None
-FIG=(lambda q,n:tall.figure(q,KIND(n)) if KIND(n) and not n.endswith('_body') else q) if SRC[0]=='i' and os.environ.get('FIG','1')=='1' else (lambda q,n:q)
+KIND=lambda n:'head' if n=='orig_head' else 'body' if n.endswith('_body') else 'skirt' if n.split('.')[0] in('skirt','petticoat','collider') else 'top' if n.split('.')[0] not in('orig_head','boots','soles') and 'boot' not in n else None
+FIG=(lambda q,n:tall.figure(q,KIND(n)) if KIND(n) else q) if SRC[0]=='i' and os.environ.get('FIG','1')=='1' else (lambda q,n:q)
 for o in list(ob):
     if o.type!='MESH':continue
     k_=o.data.shape_keys;n_=len(o.data.vertices);q=np.zeros(n_*3);(k_.key_blocks[0].data if k_ else o.data.vertices).foreach_get('co',q);q=q.reshape(-1,3)

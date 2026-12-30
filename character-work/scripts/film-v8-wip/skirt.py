@@ -1,6 +1,6 @@
 """Cloth physics for the skirt over the whole performance -> skirt.npy (frames, vertices, 3) in world metres"""
 import sys,time;sys.path.insert(0,'/root/d7');from drive import *;sys.path.insert(0,'/root/v7');import os
-PRE=24;bpy.ops.wm.open_mainfile(filepath='/root/d7/i3_actor.blend');ob=bpy.data.objects;A=ob['i3_actor'];sc=bpy.context.scene;keep={'i3_actor','collider','skirt','petticoat','boots'}
+PRE=24;bpy.ops.wm.open_mainfile(filepath='/root/d7/i3f_actor.blend');ob=bpy.data.objects;A=ob['i3_actor'];sc=bpy.context.scene;keep={'i3_actor','collider','skirt','petticoat','boots'}
 for o in list(ob):
     if o.name not in keep:bpy.data.objects.remove(o)
 bpy.context.view_layer.objects.active=A;bpy.ops.object.mode_set(mode='EDIT');e=A.data.edit_bones.new('skirt');e.head=(0,0,0);e.tail=(0,1,0);e.matrix=Matrix.Identity(4);bpy.ops.object.mode_set(mode='OBJECT')

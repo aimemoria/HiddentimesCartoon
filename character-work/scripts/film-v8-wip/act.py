@@ -19,13 +19,15 @@ class Act:
         ph=np.cumsum(rate)/24*2*np.pi;br=(np.sin(ph)+.25*np.sin(2*ph-.6))*amp;L=s.pitch(L,'Spine1',-.012*br+s.noise(.009,17,5));L=add(s.R,L,'Spine1',s.ax(L,'Spine1',(0,-1.,0))*s.noise(.010,19,6)[:,None]+np.array([0,0,1.])*s.noise(.013,22,7)[:,None])
         for q,k in(('Left',1),('Right',-1)):L=add(s.R,L,q+'Shoulder',s.ax(L,'Spine2',(0,-1.,0))*(-k*(.016*br+s.noise(.009,18,8+k)))[:,None])
         return L,br,ph
-    def look(s,L,r,tgt,w,torso=.24,lag=5,maxyaw=1.25,sm=3.):   # head follows the eyes, chest follows the head a moment later, head stays level
+    def look(s,L,r,tgt,w,torso=.24,lag=5,maxyaw=1.25,sm=3.,level=.38):   # head follows the eyes, chest follows the head a moment later, head stays level
         R=s.R;D,P=R.fk(L,r);h=s.I['Head'];c=s.I['Spine2'];e=P[:,h]+np.einsum('fij,j->fi',D[:,h],np.array([0,-.09,.10]));f=lambda M:np.einsum('fij,j->fi',M,np.array([0,-1.,0]));Y=lambda v:np.unwrap(np.arctan2(v[:,0],-v[:,1]));pit=lambda v:np.arctan2(v[:,2],np.hypot(v[:,0],v[:,1]));wrap=lambda x:(x+np.pi)%(2*np.pi)-np.pi
-        v=f(D[:,h]);cy=Y(f(D[:,c]));an=wrap(Y(tgt-e)-cy);an=an*(1-ss((np.abs(an)-1.9)/1.0));gy=cy+maxyaw*np.tanh(gf(an,2)/maxyaw);dy=gf(wrap(gy-Y(v))*w,sm);dp=gf((np.clip(pit(tgt-e),-.7,.42)-pit(v))*w,sm);late=gf(np.interp(s.fr-lag,s.fr,dy),4)*torso;z=np.array([0,0,1.])
+        v=f(D[:,h]);cy=Y(f(D[:,c]));an=wrap(Y(tgt-e)-cy);an=an*(1-ss((np.abs(an)-1.9)/1.0));gy=cy+maxyaw*np.tanh(gf(an,2)/maxyaw);dy=gf(wrap(gy-Y(v))*w,sm);pc=gf(pit(f(D[:,c])),2);free=pit(tgt-e)-pc;free=np.where(free>0,.34*np.tanh(free/.34),.62*np.tanh(free/.62));dp=gf((np.clip(pc+free,-1.35,.42)-pit(v))*w,sm)   # the neck can only turn so far from the chest: when the back bends, the head goes with it (Aime, Dec 30)
+        late=gf(np.interp(s.fr-lag,s.fr,dy),4)*torso;z=np.array([0,0,1.])
         L=add(R,L,'Spine1',z*late[:,None]*.45);L=add(R,L,'Spine2',z*late[:,None]*.55);sx=np.stack([np.cos(gy),np.sin(gy),0*gy],1);rot=z*(dy-late)[:,None]-sx*-1*0-sx*0
         rot=z*(dy-late)[:,None]+sx*(-dp)[:,None];L=add(R,L,'Neck',rot*.42);L=add(R,L,'Head',rot*.58)
+        lv=level+.36*(1-ss((-pc-.22)/.30))        # upright: the head stays nearly level; bending: it goes with the back
         for _ in range(2):
-            D,_p=R.fk(L,r);x=D[:,h]@np.array([1.,0,0]);fz=D[:,h]@np.array([0,-1.,0]);er=(gf(np.arcsin(np.clip(x[:,2],-1,1)),2.)-gf(np.gradient(gy),4)*.8)*.9;L=add(R,L,'Neck',-fz*(er*.4)[:,None]);L=add(R,L,'Head',-fz*(er*.6)[:,None])
+            D,_p=R.fk(L,r);x=D[:,h]@np.array([1.,0,0]);fz=D[:,h]@np.array([0,-1.,0]);er=(gf(np.arcsin(np.clip(x[:,2],-1,1)),2.)-gf(np.gradient(gy),4)*.8)*lv;L=add(R,L,'Neck',-fz*(er*.4)[:,None]);L=add(R,L,'Head',-fz*(er*.6)[:,None])
         return L
     def wob(s,Rm,a):return np.einsum('fij,fjk->fik',Ro.from_rotvec(a).as_matrix(),Rm)
     def tile(s,M):return np.repeat(M,s.NF,0) if len(M)==1 else M
@@ -41,7 +43,7 @@ class Act:
             q=gf(c[:,k],1.2)+s.noise(.022,10+2*k,seed+k)
             for j,m in enumerate(J):
                 rv=x*(np.maximum(q,-.05)*m)[:,None]
-                if j==0:rv=rv+n*((1.5-k)*sp*(1 if sd=='Right' else -1)*(1-np.clip(q,0,1)))[:,None]
+                if j==0:rv=rv+n*(np.radians((-8.,0.,3.8,11.)[k])*(-1 if sd=='Right' else 1)*(1-.5*np.clip(q,0,1)))[:,None]   # resting fingers lie together, not fanned
                 L[:,s.I[f'{sd}Hand{nm}{j+1}']]=Ro.from_rotvec(rv).as_matrix()
         t=gf(np.broadcast_to(thumb,(s.NF,)).astype(float),1.2)+s.noise(.03,14,seed+6)
         for j,(m1,m2) in enumerate(((.33,.35),(.30,0.),(.36,0.))):L[:,s.I[f'{sd}HandThumb{j+1}']]=Ro.from_rotvec((x*m1+d*(m2 if sd=='Right' else -m2)*-1)*t[:,None]+(n*thumbin[:,None]*(.5 if j==0 else 0)*(1 if sd=='Right' else -1))).as_matrix()

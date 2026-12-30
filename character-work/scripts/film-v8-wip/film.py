@@ -13,7 +13,7 @@ SHOTS=[
 ('ina_what',256,292,(-.30,.02,1.40),(-.32,-.01,1.41),(-.70,-1.02,1.475),(-.70,-1.02,1.485),20,9,(-.72,-1.0,1.5)),
 ('will_nothing',292,338,(-.18,-.61,1.30),(-.22,-.59,1.30),(-.92,-.08,1.215),(-.92,-.08,1.215),26,9,(-.86,-.10,1.22)),
 ('two',338,410,(1.18,-.52,1.36),(1.04,-.50,1.34),(-.72,-.50,1.17),(-.72,-.48,1.17),38,9,(-.8,-.3,1.1)),
-('drink',410,462,(-.26,-.67,1.30),(-.29,-.64,1.31),(-.90,-.08,1.215),(-.89,-.08,1.205),28,10,(-.84,-.12,1.2)),
+('drink',410,462,(-.16,-.40,1.29),(-.19,-.38,1.30),(-.90,-.08,1.215),(-.89,-.08,1.205),28,10,(-.84,-.12,1.2)),
 ('ina_good',462,500,(-.30,.02,1.38),(-.33,-.02,1.40),(-.70,-1.0,1.47),(-.70,-1.0,1.475),19,9,(-.72,-.98,1.5)),
 ('will_just',500,556,(-.18,-.59,1.30),(-.22,-.57,1.30),(-.91,-.08,1.215),(-.91,-.08,1.215),25,9,(-.86,-.10,1.22)),
 ('ina_smile',556,606,(-.33,.00,1.42),(-.38,-.10,1.44),(-.69,-1.0,1.49),(-.69,-1.0,1.495),18,8,(-.70,-.98,1.5)),
@@ -23,7 +23,7 @@ def shot_at(f):return next(i for i,s in enumerate(SHOTS) if s[1]<=f<s[2]) if f<N
 TRK={}
 def track():   # where each face really is, softly followed by the camera
     for w in('w2','i3'):
-        R=rig(w);d=np.load(f'/root/d7/{w}_perf.npz');D,P=R.fk(d['L'],d['r']);h=R.i['Head'];ey=np.load(f'/root/d7/{dict(w2="w2h").get(w,w)}_rig.npz')['eyes'].mean(0)*R.k-R.h[h];TRK[w+'eye']=P[:,h]+np.einsum('fij,j->fi',D[:,h],ey+[0,-.012,0]);c=P[:,h]+np.einsum('fij,j->fi',D[:,h],np.array([0,-.02,.055]))
+        R=rig(w);d=np.load(f'/root/d7/{w}_perf.npz');D,P=R.fk(d['L'],d['r']);h=R.i['Head'];ey=np.load(f'/root/d7/{dict(w2="w2h",i3="i3f").get(w,w)}_rig.npz')['eyes'].mean(0)*R.k-R.h[h];TRK[w+'eye']=P[:,h]+np.einsum('fij,j->fi',D[:,h],ey+[0,-.012,0]);c=P[:,h]+np.einsum('fij,j->fi',D[:,h],np.array([0,-.02,.055]))
         TRK[w]=np.concatenate([gf(c[a:b],7,axis=0,mode='nearest')*.75+c[a:b].mean(0)*.25 for _,a,b,*_r in SHOTS])
 FACE=dict(will_sees='w2',will_nothing='w2',drink='w2',will_just='w2',ina_what='i3',ina_good='i3',ina_smile='i3',salt='w2',arrive='i3')
 OFF=dict(will_sees=(0,.05,.0),will_nothing=(0,.05,.0),drink=(0,.05,-.02),will_just=(0,.05,.0),ina_what=(-.06,0,-.05),ina_good=(-.06,0,-.05),ina_smile=(-.05,0,-.04))
@@ -74,7 +74,7 @@ def assemble():
     bpy.ops.wm.open_mainfile(filepath='/root/bl/set.blend');sc=bpy.context.scene;ob=bpy.data.objects;dresser()
     for w in('w2','i3'):
         have=set(ob)
-        with bpy.data.libraries.load(f'/root/d7/{dict(w2="w2h").get(w,w)}_actor.blend') as (a,b):b.objects=[x for x in a.objects if x not in('petticoat','collider') and not x.startswith(('cam','key','fill','rim','catch','Light','light'))]
+        with bpy.data.libraries.load(f'/root/d7/{dict(w2="w2h",i3="i3f").get(w,w)}_actor.blend') as (a,b):b.objects=[x for x in a.objects if x not in('petticoat','collider','shawl') and not x.startswith('fringe') and not x.startswith(('cam','key','fill','rim','catch','Light','light'))]
         new=[o for o in ob if o not in have]
         for o in new:sc.collection.objects.link(o)
         A=[o for o in new if o.type=='ARMATURE'][0];R,D,P,dn,T=apply(A,w);A.hide_render=True;k=R.k
@@ -153,7 +153,7 @@ class Live:
         track()
         s.sc=sc;ob=bpy.data.objects;s.A={}
         for w in('w2','i3'):
-            R,D,P,dn,T=bones(w);k=R.k;z=np.load(f'/root/d7/{dict(w2="w2h").get(w,w)}_rig.npz');I0=np.linalg.inv(z['dp']);fz=np.load(f'/root/d7/{w}_face.npz');B=DK=None;ih=dn.index('DEF-spine.006');ic=dn.index('DEF-spine.003')
+            R,D,P,dn,T=bones(w);k=R.k;z=np.load(f'/root/d7/{dict(w2="w2h",i3="i3f").get(w,w)}_rig.npz');I0=np.linalg.inv(z['dp']);fz=np.load(f'/root/d7/{w}_face.npz');B=DK=None;ih=dn.index('DEF-spine.006');ic=dn.index('DEF-spine.003')
             H=dict(k=k,T=T,I0=I0,dn=dn,ih=ih,ic=ic,B=B,DK=DK,fz={x:fz[x] for x in fz.files},obs=[],who=w)
             K=__import__('scipy.spatial',fromlist=['cKDTree']).cKDTree
             for o in ob:

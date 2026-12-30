@@ -35,7 +35,7 @@ class Act:
         return pt-np.einsum('fij,j->fi',Rm,handframe(s.R,sd)@np.array([a,b,c]))
     def drag(s,L,r,sd,w,k=.20,seed=30):
         D,P=s.R.fk(L,r);h=s.I[sd+'Hand'];v=gf(np.gradient(P[:,h],axis=0)*24,2,axis=0);v=np.stack([np.interp(s.fr-2.,s.fr,v[:,j]) for j in range(3)],1);d=np.einsum('fij,j->fi',D[:,h],handframe(s.R,sd)[:,0]);a=np.cross(d,-v)*k;a*=(np.tanh(np.linalg.norm(a,axis=1)/.45)*.45/(np.linalg.norm(a,axis=1)+1e-9))[:,None];a+=s.n3(.045,13,seed);return add(s.R,L,sd+'Hand',a*w[:,None]),np.linalg.norm(v,axis=1)
-    def fingers(s,L,sd,c,thumb,sp=.05,seed=50,J=(.80,1.25,.75),thumbin=0.):
+    def fingers(s,L,sd,c,thumb,sp=-.05,seed=50,J=(.80,1.25,.75),thumbin=0.):
         d,a,n=handframe(s.R,sd).T;x=np.cross(d,n);L=L.copy();c=np.broadcast_to(c,(s.NF,4));thumbin=np.broadcast_to(np.asarray(thumbin,float),(s.NF,))
         for k,nm in enumerate(('Index','Middle','Ring','Pinky')):
             q=gf(c[:,k],1.2)+s.noise(.022,10+2*k,seed+k)
@@ -46,5 +46,5 @@ class Act:
         t=gf(np.broadcast_to(thumb,(s.NF,)).astype(float),1.2)+s.noise(.03,14,seed+6)
         for j,(m1,m2) in enumerate(((.33,.35),(.30,0.),(.36,0.))):L[:,s.I[f'{sd}HandThumb{j+1}']]=Ro.from_rotvec((x*m1+d*(m2 if sd=='Right' else -m2)*-1)*t[:,None]+(n*thumbin[:,None]*(.5 if j==0 else 0)*(1 if sd=='Right' else -1))).as_matrix()
         return L
-REL=np.array([.22,.30,.38,.46]);LIMP=np.array([.28,.34,.44,.55]);FLAT=np.array([.05,.03,.06,.12]);WRAP=np.array([.95,1.05,1.12,1.18]);OPEN=np.array([.16,.14,.18,.26])
+REL=np.array([.09,.12,.16,.20]);LIMP=np.array([.12,.15,.19,.24]);FLAT=np.array([.03,.02,.03,.06]);WRAP=np.array([.95,1.05,1.12,1.18]);OPEN=np.array([.10,.08,.11,.16])   # Aime, Dec 30: resting fingers almost straight
 def orient(d,n):return np.atleast_2d(d).astype(float),np.atleast_2d(n).astype(float)
