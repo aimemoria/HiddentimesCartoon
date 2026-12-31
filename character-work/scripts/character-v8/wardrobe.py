@@ -19,7 +19,7 @@ OUT=dict(
  i2=dict(kind='dress',apron=True,brooch=True,sleeve=.022,pleats=26,collarw=1.2,scallop=.0025,nsc=40,cameo=(.10,.22,.24),fab=dict(bodice=F('rose',(.185,.060,.052),(.300,.115,.095),1100,.82,.40,.25,pat='sprig',c3=[(.62,.44,.34),(.72,.55,.26)]),collar=lace(),apron=F('apron',(.60,.55,.46),(.78,.73,.64),1400,.88,.4,.2,'plain'))),
  i3=dict(kind='dress',brooch=True,sleeve=.018,pleats=40,collarw=.85,scallop=.005,nsc=22,cameo=(.02,.03,.06),fab=dict(bodice=F('indigo',(.016,.030,.085),(.060,.092,.190),620,.80,.75,.55,pat='tweed',c3=[(.012,.020,.055),(.13,.17,.29),(.03,.045,.10)]),skirt=F('indigoskirt',(.016,.030,.085),(.060,.092,.190),620,.80,.75,.55,pat='tweed',c3=[(.012,.020,.055),(.13,.17,.29),(.03,.045,.10)],bands=[(.10,.150,(.008,.009,.018)),(.175,.190,(.008,.009,.018)),(.215,.222,(.008,.009,.018))]),band=F('velvet',(.007,.008,.016),(.016,.018,.032),1500,.7,.2,.9),collar=lace())))
 
-# Aime, Dec 29: Ina C wears Ina A's green dress and plaid shawl, in a visible woven wool
+# the owner, Dec 29: Ina C wears Ina A's green dress and plaid shawl, in a visible woven wool
 TW=[(.010,.034,.038),(.085,.20,.205),(.05,.035,.03)]
 _g=lambda n,**k:F(n,(.012,.052,.056),(.040,.120,.122),620,.82,.75,.50,pat='tweed',c3=TW,**k)
 OUT['i3']=dict(OUT['i1'],nsc=OUT['i3']['nsc'],scallop=.004,fab=dict(OUT['i1']['fab'],bodice=_g('teal'),skirt=_g('tealskirt',bands=[(.115,.150,(.008,.020,.023)),(.172,.182,(.008,.020,.023))])))
@@ -29,13 +29,13 @@ OUT['w5']=dict(kind='frock',fab=dict(shirt=F('fineshirt',(.66,.61,.52),(.80,.75,
 _h=lambda n,**k:F(n,(.008,.046,.040),(.030,.112,.096),700,.74,.60,.60,pat='tweed',c3=[(.007,.030,.027),(.065,.175,.150),(.020,.050,.040)],**k)
 OUT['i5']=dict(OUT['i1'],collarw=.8,shl=.335,sht=.125,waist=1.165,ease=.95,hip=.34,hipu=.14,nsc=24,scallop=.0,cameo=(.60,.52,.42),fab=dict(bodice=_h('green'),skirt=_h('greenskirt',bands=[(.120,.150,(.005,.016,.015)),(.170,.179,(.005,.016,.015)),(.196,.201,(.005,.016,.015))]),band=F('velvet5',(.004,.014,.013),(.012,.032,.029),1500,.7,.2,.9),collar=F('creamlace',(.70,.62,.49),(.84,.77,.64),1700,.85,.35,.2,'plain'),shawl=F('brownshawl',(.120,.058,.026),(.225,.120,.058),700,.95,.6,.55,pat='plaid',c3=[(.055,.028,.016),(.44,.29,.14),(.075,.040,.024)])))
 
-# Aime's outfit picture (Dec 29, 10:42 PM): navy double-breasted wool coat, brown tweed waistcoat with watch chain, burgundy cravat, high cream collar, dark wool trousers
+# the owner's outfit picture (Dec 29, 10:42 PM): navy double-breasted wool coat, brown tweed waistcoat with watch chain, burgundy cravat, high cream collar, dark wool trousers
 OUT['w5']=dict(kind='frock',fab=dict(shirt=F('creamlinen',(.58,.52,.41),(.74,.68,.56),1500,.88,.35,.2,'plain'),vest=F('browntweed',(.070,.040,.020),(.175,.110,.058),520,.88,.75,.35,pat='tweed',c3=[(.030,.018,.010),(.33,.22,.11),(.10,.055,.026)]),jacket=F('navywool',(.0085,.0090,.024),(.030,.032,.066),620,.94,.80,.62,pat='tweed',c3=[(.006,.006,.016),(.080,.080,.135),(.030,.020,.045)]),trousers=F('darkwool',(.026,.021,.018),(.070,.058,.049),700,.93,.6,.28,pat='tweed',c3=[(.016,.013,.011),(.115,.098,.080),(.04,.03,.026)]),kerchief=F('burgundy',(.075,.010,.018),(.165,.026,.040),1300,.46,.35,.60,'plain')))
 
 # Ina: fitted teal dress with a pointed waist, horn buttons, cream lace collar, embroidered cuffs, rust-brown fringed shawl worn low
 OUT['i5']=dict(OUT['i1'],v=7,brooch=False,_K=52,_n=210,collarw=.95,waist=1.165,ease=.90,hip=.34,hipu=.14,nsc=30,scallop=.0045,pleats=0,sleeve=.008,fab=dict(bodice=_g('teal7'),skirt=_g('teal7skirt',bands=[(.150,.153,(.006,.026,.028))]),collar=lace(),shawl=F('rustshawl',(.105,.034,.013),(.235,.088,.036),560,.95,.85,.60,pat='tweed',c3=[(.055,.016,.007),(.36,.150,.062),(.11,.050,.028)])))
 
-# Aime's close-ups (Dec 29, 11:36 PM): cloth you can see. Woven materials from weave.py
+# the owner's close-ups (Dec 29, 11:36 PM): cloth you can see. Woven materials from weave.py
 def V(*a,**k):
     def g():
         import weave

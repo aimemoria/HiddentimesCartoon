@@ -11,13 +11,13 @@ def neck(P,up=.040,slim=.105):   # Ina: a longer, slimmer neck and softly slopin
     P[:,2]=z+up*u-.016*sm((np.abs(x)-.055)/.13)*sm((z-1.28)/.14)*(1-u);return P
 def waist(P,a,zc,hw):   # a slightly narrower waist that the clothes follow; hands and feet only move with it
     P=np.array(P,float);x=P[:,0];b=np.exp(-((P[:,2]-zc)/hw)**2);P[:,0]=x-np.sign(x)*a*np.minimum(np.abs(x),.17)*b;return P
-import os;NARROW=float(os.environ.get('NARROW','1'))   # Aime, Dec 30: Will's face a little narrower, nothing else changed; NARROW=0 gives the earlier width
+import os;NARROW=float(os.environ.get('NARROW','1'))   # the owner, Dec 30: Will's face a little narrower, nothing else changed; NARROW=0 gives the earlier width
 def slimface(P,z0=1.50):   # the outer face and skull move in by 6.5 percent, eyes, nose and lips by about 2
     P=np.array(P,float);x=np.abs(P[:,0]);P[:,0]*=1-NARROW*sm((P[:,2]-z0)/.13)*(x<.2)*(.02+.045*sm((x-.030)/.045));return P
 CY=.066
 SH,EL,WR=np.array([.175,.098,1.305]),np.array([.245,.133,1.098]),np.array([.321,.095,.884])   # her left arm, as built
 def figure(P,kind='top'):
-    """Ina's figure under the dress (Aime, Dec 30): defined waist, flat stomach, rounded hips and bust, soft shoulders and slim sleeves. Works on the finished clothes, so bodice, buttons, waistband, skirt and petticoat take one shape together. Hands are left alone."""
+    """Ina's figure under the dress (the owner, Dec 30): defined waist, flat stomach, rounded hips and bust, soft shoulders and slim sleeves. Works on the finished clothes, so bodice, buttons, waistband, skirt and petticoat take one shape together. Hands are left alone."""
     P=np.array(P,float);x,y,z=P.T.copy();lo=kind=='skirt';G=lambda c,w:np.exp(-((z-c)/w)**2)
     if kind=='head':   # only the hidden shoulder edge of the head piece is tucked in under the dress; the face is untouched
         v=(1-sm((z-1.50)/.06))*sm((abs(x)-.085)/.03);P[:,0]-=np.sign(x)*(abs(x)-.085)*.8*v;P[:,2]-=.02*v;return P

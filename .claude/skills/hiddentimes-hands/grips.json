@@ -1,0 +1,144 @@
+{
+ "mug": {
+  "origin": "middle of the underside; axes: handle, forward, up; metres",
+  "shape": {
+   "radius": 0.041,
+   "height": 0.094,
+   "handle": [
+    0.077,
+    0.03,
+    0.072,
+    0.006
+   ]
+  },
+  "grips": {
+   "will-round-body": {
+    "hand": "Right",
+    "palm_length": 0.10369,
+    "hand_rotation": [
+     [
+      0.77053,
+      -0.24657,
+      0.58779
+     ],
+     [
+      -0.55982,
+      0.17914,
+      0.80902
+     ],
+     [
+      0.30478,
+      0.95242,
+      0.0
+     ]
+    ],
+    "wrist": [
+     -0.11386,
+     0.00794,
+     0.01903
+    ],
+    "palm_in_hand": [
+     0.0985,
+     0.0,
+     0.02
+    ],
+    "palm_point": [
+     -0.0262,
+     -0.03103,
+     0.04905
+    ],
+    "fingers": {
+     "RightHandThumb1": [
+      0.0108,
+      0.3513,
+      -0.0489
+     ],
+     "RightHandThumb2": [
+      0.9702,
+      0.1335,
+      0.1897
+     ],
+     "RightHandThumb3": [
+      0.9542,
+      0.1313,
+      0.1865
+     ],
+     "RightHandIndex1": [
+      -0.008,
+      -0.1031,
+      0.0226
+     ],
+     "RightHandIndex2": [
+      -0.0542,
+      -0.695,
+      0.1522
+     ],
+     "RightHandIndex3": [
+      -0.01,
+      -0.1289,
+      0.0282
+     ],
+     "RightHandMiddle1": [
+      -0.0375,
+      -0.4806,
+      0.1052
+     ],
+     "RightHandMiddle2": [
+      -0.0333,
+      -0.4275,
+      0.0936
+     ],
+     "RightHandMiddle3": [
+      -0.0253,
+      -0.3249,
+      0.0711
+     ],
+     "RightHandRing1": [
+      -0.0329,
+      -0.4222,
+      0.0925
+     ],
+     "RightHandRing2": [
+      -0.0367,
+      -0.4706,
+      0.1031
+     ],
+     "RightHandRing3": [
+      -0.0286,
+      -0.3673,
+      0.0804
+     ],
+     "RightHandPinky1": [
+      -0.0118,
+      -0.1509,
+      0.0331
+     ],
+     "RightHandPinky2": [
+      -0.0414,
+      -0.531,
+      0.1163
+     ],
+     "RightHandPinky3": [
+      -0.0157,
+      -0.2008,
+      0.044
+     ]
+    },
+    "tested": {
+     "slip_mm": 0.3,
+     "turn_deg": 0.0,
+     "deepest_mm": 7.2,
+     "fingertips_from_wall_mm": [
+      9.1,
+      9.1,
+      8.8,
+      8.8,
+      8.7
+     ],
+     "date": "2026-12-31",
+     "frames": 84
+    }
+   }
+  }
+ }
+}

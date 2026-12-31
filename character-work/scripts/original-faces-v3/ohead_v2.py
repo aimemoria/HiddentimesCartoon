@@ -1,7 +1,7 @@
 """puts the untouched original head, with its movement, on a dressed character. use: h=head.attach(who)"""
 import sys;sys.path[:0]=['/root/of','/root/v6'];import bpy,numpy as np,bmesh
 from orig import FR,SRC
-TONE=(.755,.61,.475)   # Aime, Dec 30: a warmer, light brown skin for both; one tint for face, neck, ears and hands
+TONE=(.755,.61,.475)   # the owner, Dec 30: a warmer, light brown skin for both; one tint for face, neck, ears and hands
 def attach(who):
     nm,k,dx,dy=FR[who];D=np.load(f'/root/of/out/{nm}_head2.npz');P,UV,NO,T,side=[D[x] for x in('P','UV','NO','T','side')]
     from human import EYE,SL

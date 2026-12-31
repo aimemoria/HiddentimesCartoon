@@ -21,7 +21,7 @@ class Act:
         return L,br,ph
     def look(s,L,r,tgt,w,torso=.24,lag=5,maxyaw=1.25,sm=3.,level=.38):   # head follows the eyes, chest follows the head a moment later, head stays level
         R=s.R;D,P=R.fk(L,r);h=s.I['Head'];c=s.I['Spine2'];e=P[:,h]+np.einsum('fij,j->fi',D[:,h],np.array([0,-.09,.10]));f=lambda M:np.einsum('fij,j->fi',M,np.array([0,-1.,0]));Y=lambda v:np.unwrap(np.arctan2(v[:,0],-v[:,1]));pit=lambda v:np.arctan2(v[:,2],np.hypot(v[:,0],v[:,1]));wrap=lambda x:(x+np.pi)%(2*np.pi)-np.pi
-        v=f(D[:,h]);cy=Y(f(D[:,c]));an=wrap(Y(tgt-e)-cy);an=an*(1-ss((np.abs(an)-1.9)/1.0));gy=cy+maxyaw*np.tanh(gf(an,2)/maxyaw);dy=gf(wrap(gy-Y(v))*w,sm);pc=gf(pit(f(D[:,c])),2);free=pit(tgt-e)-pc;free=np.where(free>0,.34*np.tanh(free/.34),.62*np.tanh(free/.62));dp=gf((np.clip(pc+free,-1.35,.42)-pit(v))*w,sm)   # the neck can only turn so far from the chest: when the back bends, the head goes with it (Aime, Dec 30)
+        v=f(D[:,h]);cy=Y(f(D[:,c]));an=wrap(Y(tgt-e)-cy);an=an*(1-ss((np.abs(an)-1.9)/1.0));gy=cy+maxyaw*np.tanh(gf(an,2)/maxyaw);dy=gf(wrap(gy-Y(v))*w,sm);pc=gf(pit(f(D[:,c])),2);free=pit(tgt-e)-pc;free=np.where(free>0,.34*np.tanh(free/.34),.62*np.tanh(free/.62));dp=gf((np.clip(pc+free,-1.35,.42)-pit(v))*w,sm)   # the neck can only turn so far from the chest: when the back bends, the head goes with it (the owner, Dec 30)
         late=gf(np.interp(s.fr-lag,s.fr,dy),4)*torso;z=np.array([0,0,1.])
         L=add(R,L,'Spine1',z*late[:,None]*.45);L=add(R,L,'Spine2',z*late[:,None]*.55);sx=np.stack([np.cos(gy),np.sin(gy),0*gy],1);rot=z*(dy-late)[:,None]-sx*-1*0-sx*0
         rot=z*(dy-late)[:,None]+sx*(-dp)[:,None];L=add(R,L,'Neck',rot*.42);L=add(R,L,'Head',rot*.58)
@@ -48,5 +48,5 @@ class Act:
         t=gf(np.broadcast_to(thumb,(s.NF,)).astype(float),1.2)+s.noise(.03,14,seed+6)
         for j,(m1,m2) in enumerate(((.33,.35),(.30,0.),(.36,0.))):L[:,s.I[f'{sd}HandThumb{j+1}']]=Ro.from_rotvec((x*m1+d*(m2 if sd=='Right' else -m2)*-1)*t[:,None]+(n*thumbin[:,None]*(.5 if j==0 else 0)*(1 if sd=='Right' else -1))).as_matrix()
         return L
-REL=np.array([.09,.12,.16,.20]);LIMP=np.array([.12,.15,.19,.24]);FLAT=np.array([.03,.02,.03,.06]);WRAP=np.array([.95,1.05,1.12,1.18]);OPEN=np.array([.10,.08,.11,.16])   # Aime, Dec 30: resting fingers almost straight
+REL=np.array([.09,.12,.16,.20]);LIMP=np.array([.12,.15,.19,.24]);FLAT=np.array([.03,.02,.03,.06]);WRAP=np.array([.95,1.05,1.12,1.18]);OPEN=np.array([.10,.08,.11,.16])   # the owner, Dec 30: resting fingers almost straight
 def orient(d,n):return np.atleast_2d(d).astype(float),np.atleast_2d(n).astype(float)

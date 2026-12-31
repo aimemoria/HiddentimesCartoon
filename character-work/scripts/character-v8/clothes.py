@@ -272,7 +272,7 @@ def man(o,W,rig,who):
     boots.modifiers.new('c','COLLISION');boots.collision.thickness_outer=.004
     strip_skin(o,sk&(((G['hand']<.42)&(nk<.06)&(z<1.50))|((G['hand']<.42)&(np.abs(W[:,0])>.12)&(z<1.6)&(nk<.06)))|(sk&(z<.4)))
     return out
-HEM=.128   # ankle length, so the boots show (Aime, Dec 29)
+HEM=.128   # ankle length, so the boots show (the owner, Dec 29)
 def laces(boots,ex):   # crossed laces and brass eyelets up the front of each boot
     P=pts(boots);t=tree_of(boots);cord=mat('lace_cord',(.030,.022,.016),.85)[0];br=mat('eyelet',(.42,.29,.13),.35)[0];br.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=1.
     for s in(1,-1):

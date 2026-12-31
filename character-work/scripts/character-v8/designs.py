@@ -25,7 +25,7 @@ CFG=dict(
  i3=d(I,L2={'Body_FemaleNew':1.,'Race_Whiteman':.30,'Cheeks_BoneDefiniton':.28,'Cheeks_Zygomatic_Bone':.8,'Jaw_Mandible_GonialAngle':.1,'Mouth_Lips_Height':.45,'Mouth_Lips_Length':.2,'Nose_NoseHeight':.15,'Eyes_EyelidsAngle':.7},L3={**ew(.75),**sm(1.05)},eye=.52,irisA=.58,blush=.40,nose=-.17,tip=.0009,head=1.10,brow_h=.17,lip=.0016,low=.0020,long=.002,wid=.0,cheek=.0050,jaw=-.12,asym=(1,1.2,-1),freckle=0.3,
    tone=((1.,.885,.80),1.05,1.05),lipc=(.62,.19,.17),iris3=GR,hairc=((.210,.120,.050),(.470,.310,.150)),hair=dict(kind='braid',curl=.006,freq=2.2,vol=.012),brow=dict(n=400,th=.0029,h=1.05,arch=.24,ln=.0068),beard=0))
 
-# Aime, Dec 29 2026: the two approved asset-first characters (Grab3D, CC0), worn by our movable base
+# the owner, Dec 29 2026: the two approved asset-first characters (Grab3D, CC0), worn by our movable base
 CFG['w5']=d(CFG['w2'],irisA=.42,iris3=((.007,.004,.002),(.055,.028,.013),(.15,.080,.035)),out=0.,up=0.,gup=0.,hairc=((.030,.015,.008),(.095,.048,.025)),beard=0,freckle=.05,blush=.10,tone=((1.,.90,.82),1.0,1.02))
 CFG['i5']=d(CFG['i3'],irisA=.50,iris3=((.005,.003,.002),(.040,.020,.010),(.12,.060,.028)),out=0.,up=0.,gup=0.,hairc=((.020,.010,.006),(.070,.036,.020)),beard=0,freckle=.05,blush=.12,tone=((1.,.90,.83),1.0,1.04))
 CFG['w5']['lidc']=(.50,.29,.205);CFG['i5']['lidc']=(.56,.33,.245)

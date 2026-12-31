@@ -2,5 +2,7 @@ __pycache__/
 *.pyc
 *.blend1
 *.log
+!*.npz
+!*.blend
 data/outfits-v7/*_complete.blend
 data/final-characters/*_final.blend

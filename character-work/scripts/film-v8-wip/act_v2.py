@@ -46,5 +46,5 @@ class Act:
         t=gf(np.broadcast_to(thumb,(s.NF,)).astype(float),1.2)+s.noise(.03,14,seed+6)
         for j,(m1,m2) in enumerate(((.33,.35),(.30,0.),(.36,0.))):L[:,s.I[f'{sd}HandThumb{j+1}']]=Ro.from_rotvec((x*m1+d*(m2 if sd=='Right' else -m2)*-1)*t[:,None]+(n*thumbin[:,None]*(.5 if j==0 else 0)*(1 if sd=='Right' else -1))).as_matrix()
         return L
-REL=np.array([.09,.12,.16,.20]);LIMP=np.array([.12,.15,.19,.24]);FLAT=np.array([.03,.02,.03,.06]);WRAP=np.array([.95,1.05,1.12,1.18]);OPEN=np.array([.10,.08,.11,.16])   # Aime, Dec 30: resting fingers almost straight
+REL=np.array([.09,.12,.16,.20]);LIMP=np.array([.12,.15,.19,.24]);FLAT=np.array([.03,.02,.03,.06]);WRAP=np.array([.95,1.05,1.12,1.18]);OPEN=np.array([.10,.08,.11,.16])   # the owner, Dec 30: resting fingers almost straight
 def orient(d,n):return np.atleast_2d(d).astype(float),np.atleast_2d(n).astype(float)

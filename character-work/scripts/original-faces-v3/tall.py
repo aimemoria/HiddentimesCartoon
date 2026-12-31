@@ -11,7 +11,7 @@ def neck(P,up=.040,slim=.105):   # Ina: a longer, slimmer neck and softly slopin
     P[:,2]=z+up*u-.016*sm((np.abs(x)-.055)/.13)*sm((z-1.28)/.14)*(1-u);return P
 def waist(P,a,zc,hw):   # a slightly narrower waist that the clothes follow; hands and feet only move with it
     P=np.array(P,float);x=P[:,0];b=np.exp(-((P[:,2]-zc)/hw)**2);P[:,0]=x-np.sign(x)*a*np.minimum(np.abs(x),.17)*b;return P
-import os;NARROW=float(os.environ.get('NARROW','1'))   # Aime, Dec 30: Will's face a little narrower, nothing else changed; NARROW=0 gives the earlier width
+import os;NARROW=float(os.environ.get('NARROW','1'))   # the owner, Dec 30: Will's face a little narrower, nothing else changed; NARROW=0 gives the earlier width
 def slimface(P,z0=1.50):   # the outer face and skull move in by 6.5 percent, eyes, nose and lips by about 2
     P=np.array(P,float);x=np.abs(P[:,0]);P[:,0]*=1-NARROW*sm((P[:,2]-z0)/.13)*(x<.2)*(.02+.045*sm((x-.030)/.045));return P
 def full(who):return (lambda P:warp(neck(waist(slimface(P),.055,1.13,.17),.024,.05))) if who[0]=='w' else (lambda P:neck(waist(slimface(P,1.47),.05,1.12,.13)))

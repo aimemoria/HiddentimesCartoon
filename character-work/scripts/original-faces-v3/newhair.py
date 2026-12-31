@@ -1,4 +1,4 @@
-"""Will's loose, swept-back waves (Aime's picture, Dec 30). Real strands in locks over the original head; the sculpted hair is only pressed down to a dark scalp under them. The face is not touched.
+"""Will's loose, swept-back waves (the owner's picture, Dec 30). Real strands in locks over the original head; the sculpted hair is only pressed down to a dark scalp under them. The face is not touched.
 use: newhair.apply(head_object)  after ohead.attach; put h['new_hair']; delete object 'will_hair' and reload to get the original back"""
 import numpy as np,bpy
 from mathutils import Vector
