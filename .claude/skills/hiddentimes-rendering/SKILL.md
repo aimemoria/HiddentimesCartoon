@@ -21,7 +21,8 @@ description: Rendering, machine time, file handling and cost control for HiddenT
 tools/setup_workspace.sh          # under a minute
 cd /root/d7 && python film.py     # 6 s, writes film.blend
 python render.py out 512 288 6 0 2 2 & python render.py out 512 288 6 1 2 2 &
-python <repo>/.claude/skills/hiddentimes-rendering/scripts/render_plan.py out --frames 708 --film-seconds 600
+# then, from this repository:
+python .claude/skills/hiddentimes-rendering/scripts/render_plan.py /root/d7/out --frames 708 --film-seconds 600
 ```
 `render.py OUT W H SAMPLES PART PARTS THREADS ["frames"]` skips finished frames, writes through a temporary name and logs seconds per frame in `times.txt`. `go.sh` does coarse frames first.
 
@@ -30,7 +31,9 @@ python <repo>/.claude/skills/hiddentimes-rendering/scripts/render_plan.py out --
 |---|---|
 | 512x288, 6 samples | 13 to 16 |
 | 960x400, 16 samples | about 21 |
-| 1280x720, 10 samples | about 35 to 38 |
+| 512x288, 4 samples, no hair strands or blur | 2.6 in colour, 2.0 in grey |
+| 1280x720, 5 samples | 22 to 25; flicker and skin not checked yet |
+| 1280x720, 10 samples | 35 to 41 |
 
 At 35 s a frame, a 10-minute film is 14,400 frames and about 140 hours of drawing. The free machine suits scenes and tests, not weekly films.
 

@@ -25,3 +25,17 @@ A passing check never makes something Approved. Silence is not approval.
 5. Commit with a message that names the technique and the verdict, for example "Hands: relaxed pose approved". Open a pull request to `main`; new sessions load the skills from `main`.
 
 Keep each skill under 150 lines. Move long detail to a `references/` file inside the skill. One rule lives in one place; link to it from the others.
+
+## Proposed, waiting for the owner's decision (December 31, 2026)
+All free, all **Untested** as rules. Move each into its skill only after a yes; delete it after a no.
+
+| Proposal | Skill |
+|---|---|
+| Approve a grey draft before colour, hair and cloth | rendering |
+| A standard 10-second movement test after every body change | movement |
+| One tested grip per object | hands |
+| A required shot plan form: size, angle, lens, action, line, seconds, feeling | cinematography |
+| A top-down map of each scene | cinematography |
+| Pictures of the empty room from several angles | cinematography |
+| An 18-point fault list, with checks for blink rhythm, frozen listeners and the wrong mouth moving | quality control |
+| One numbered original for each approved asset | characters |
