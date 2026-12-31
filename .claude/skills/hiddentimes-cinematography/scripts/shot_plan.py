@@ -15,14 +15,19 @@ def form(S,fps=24):
     for s in S:
         v=float(np.linalg.norm(np.subtract(s[4],s[3])));r={k:'' for k in FIELDS};r.update(name=s[0],lens=s[7],seconds=round((s[2]-s[1])/fps,2),camera='still' if v<.03 else f'moves {v:.2f} m: ');out.append(r)
     return out
+def number(x,lo,hi):
+    try:return lo<float(x)<hi
+    except(ValueError,TypeError):return False
 def check(P,S=None,fps=24):
-    out=[]
+    out=[] if P else [('FAULT','the plan has no shots')]
     for i,r in enumerate(P):
         n=r.get('name') or f'shot {i+1}';miss=[k for k in FIELDS if str(r.get(k,'')).strip().lower() in BLANK or str(r.get(k,'')).rstrip().endswith(':')]
         if miss:out.append(('FAULT',f'{n}: not filled in: '+', '.join(miss)))
         if r.get('size') and not str(r['size']).lower().startswith(SIZES):out.append(('FAULT',f"{n}: size '{r['size']}' is not one of {', '.join(SIZES)}"))
-        try:sec=float(r['seconds'])
-        except(KeyError,ValueError,TypeError):continue
+        for k,lo,hi in(('seconds',0,600),('lens',0,180)):
+            if k not in miss and not number(r[k],lo,hi):out.append(('FAULT',f'{n}: {k} {r[k]!r} is not a number between {lo} and {hi}'))
+        if not number(r.get('seconds'),0,600):continue
+        sec=float(r['seconds'])
         w=len(str(r.get('line','')).split()) if str(r.get('line','')).lower()!='none' else 0
         if w/sec>3.2:out.append(('FAULT',f'{n}: {w} words in {sec:.1f} s cannot be spoken naturally'))
         elif w/sec>2.6:out.append(('LOOK',f'{n}: {w} words in {sec:.1f} s is fast for a quiet scene'))

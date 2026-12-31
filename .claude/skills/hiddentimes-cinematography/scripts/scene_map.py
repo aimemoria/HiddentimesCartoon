@@ -19,7 +19,7 @@ def person(rig,perf,k):
     from check_body import fk
     R,d=np.load(rig),np.load(perf);n=[str(x) for x in R['n']];h=R['M'][:,:3,3]*float(k);D,P=fk(d['L'].astype(float),d['r'].astype(float),h,R['par']);i=n.index('Head');return P[:,i]+[0,0,.08],np.einsum('fij,j->fi',D[:,0],np.array([0,-1.,0]))
 def sees(e,t,fov,asp,X,near=.1):
-    z=t-e;z=z/np.linalg.norm(z);x=np.cross(z,[0,0,1.]);x/=np.linalg.norm(x);y=np.cross(x,z);q=X-e;d=q@z;u=np.tan(np.radians(fov/2));return d>near and abs(q@x)<d*u*asp and abs(q@y)<d*u
+    z=t-e;z=z/np.linalg.norm(z);x=np.cross(z,[0,0,1.] if abs(z[2])<.999 else [0,1.,0]);x/=np.linalg.norm(x);y=np.cross(x,z);q=X-e;d=q@z;u=np.tan(np.radians(fov/2));return d>near and abs(q@x)<d*u*asp and abs(q@y)<d*u
 def check(S,people,floor=None,boxes=(),asp=16/9):
     out=[];seen={}
     for s in S:

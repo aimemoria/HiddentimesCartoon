@@ -43,7 +43,9 @@ def judge(rot,w,L,pts,shape,G=None):
     if G and(m['from_saved_mm']>15 or m['from_saved_deg']>20 or m['fingers_from_saved_deg']>25):out.append(('LOOK','this hold differs from the saved grip: check it by eye, then save it under its own name or use the saved one'))
     return out,m,r0,w0,L0
 def place(obj,name,h,I,origin,axes,lib=LIB,hand=None):
-    G=json.loads(Path(lib).read_text())[obj]['grips'][name];s=hand or G['hand'];B=frame(h,I,s);k=np.linalg.norm(h[I[s+'HandMiddle1']]-h[I[s+'Hand']])/G['palm_length'];W=np.array(G['wrist'])
+    G=json.loads(Path(lib).read_text())[obj]['grips'][name];s=hand or G['hand']
+    if s!=G['hand']:raise SystemExit(f"{name} is a {G['hand']} hand grip; the other hand needs its own")
+    B=frame(h,I,s);k=np.linalg.norm(h[I[s+'HandMiddle1']]-h[I[s+'Hand']])/G['palm_length'];W=np.array(G['wrist'])
     pp=np.array(G['palm_point']);Rm=np.array(G['hand_rotation']);w=pp-Rm@np.array(G['palm_in_hand'])*k     # the palm point stays on the object, whatever the size of the hand
     return axes@Rm@B.T,origin+axes@w,{q:Ro.from_rotvec(v).as_matrix() for q,v in G['fingers'].items()}
 def main():
@@ -56,7 +58,9 @@ def main():
     if o.do=='save' and o.object not in lib:
         if not(o.radius and o.height):sys.exit('a new object needs --radius and --height of its round body, in metres')
         lib[o.object]=dict(origin='middle of the underside; axes: handle, forward, up; metres',shape=dict(radius=o.radius,height=o.height,handle=[float(x) for x in o.handle.split(',')] if o.handle else None),grips={})
+    if o.object not in lib or o.do!='save' and o.name not in lib[o.object]['grips']:print(f'FAULT no saved grip {o.object} {o.name}: see grip.py list');return 1
     ob=lib[o.object];R=np.load(o.files[0])
+    if o.do=='check' and o.hand!=ob['grips'][o.name]['hand']:print(f"FAULT {o.name} is a {ob['grips'][o.name]['hand']} hand grip");return 1
     if o.do=='fit':
         G=ob['grips'][o.name];n,I,h,T=setup(R,o.scale);Rm,w,F=place(o.object,o.name,h,I,np.zeros(3),np.eye(3),o.lib,o.hand);L=np.tile(np.eye(3),(1,len(n),1,1));L[0,I[o.hand+'Hand']]=Rm
         D,P=fk(L,np.zeros((1,3)),h,R['par'])
