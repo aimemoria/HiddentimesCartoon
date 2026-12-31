@@ -16,7 +16,7 @@ def check(x,sr,ev,lufs=None,hits=('cup','step-hard','wood-crack','knock')):
         t=v['time']
         if t>dur:out.append(('FAULT',f"{v['sound']} at {t:.2f} s lies after the end"));continue
         if not v['sound'].split()[0].startswith(tuple(hits)):continue
-        m['hits']+=1;c=int(t*500);a=max(1,c-w);d=e[a+5:c+w+5]-e[a:c+w]
+        m['hits']+=1;c=int(t*500);a=max(1,c-w);b=min(c+w,len(e)-5);d=e[a+5:b+5]-e[a:b] if b>a else e[:0]
         if not len(d):continue
         i=int(d.argmax());o=(a+i+4-c)/500*24;clear=d[i]>2.5*np.median(e[max(0,c-3*w):c+3*w])
         if any(u is not v and abs(u['time']-t)<4/24 and abs(u['time']-t)>1/48 for u in ev if not u['sound'].startswith(('cloth','skirt','breath','sip'))):clear=False

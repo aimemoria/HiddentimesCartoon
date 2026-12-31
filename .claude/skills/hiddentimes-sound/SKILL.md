@@ -37,7 +37,7 @@ CC0 library (steps on wood and hard shoe, knocks, creaks, cracks, breath, rain, 
 |---|---|---|
 | Full 13-minute film soundtrack | **Approved** | owner, Dec 27 2026 |
 | Will's voice (the take where it cracks), cast and narrator | **Approved** | owner, Dec 26 and 27 |
-| Contacts placed from animation frames | **Measured**: within 1 frame on effects stems | opening v5 |
+| Contacts placed from animation frames | **Measured**: within 1 frame on effects stems in opening v5. In the tea scene 8 of 11 hits are; 3 (frames 41, 45, 60) are unclear because chair and steps overlap: listen to them | Dec 31 |
 | Direction and distance from the camera | **Measured**; no separate verdict | v5, v7 |
 | Recorded CC0 sounds instead of synthetic ones | **Partly proven**: better in tests, awaiting verdict on the newest scene | |
 | `check_sound.py` on a full mix | **Limited**: only 1 of 15 hits stood clear enough to judge; use `sync.py` on stems | Dec 31 |

@@ -44,6 +44,7 @@ s0=[('a',0,48,(2,0,1.5),(2,0,1.5),(0,0,1),(0,0,1),35),('b',48,120,(1,1.5,1.5),(1
 sr=48000;x=np.random.default_rng(1).normal(size=sr*4)*.001
 for a in(1.,2.5):i=int(a*sr);x[i:i+2400]+=np.random.default_rng(2).normal(size=2400)*np.exp(-np.arange(2400)/400)*.15
 ev=lambda o:[dict(sound='knock',frame=int(a*24),time=a+o) for a in(1.,2.5)];r,m=S.check(x,sr,ev(0));t('sound: hits on their frame pass',not r and m['clear']==2);t('sound: hits 3 frames late found',len(S.check(x,sr,ev(-3/24))[0])==2)
+t('sound: hit in the last frames does not stop the check',S.check(x,sr,[dict(sound='knock',frame=93,time=3.9)])[1]['hits']==1)
 z=T.read('## 1. A\n*He stops. He looks.*\n**WILL (quiet):** There is always tea.\n');t('script: words and actions counted',z[0]['words']['WILL']==4 and z[0]['actions']==2)
 with tempfile.TemporaryDirectory() as d:
     mk=lambda o,vf:subprocess.run(['ffmpeg','-y','-v','error','-f','lavfi','-i','testsrc2=s=320x180:r=24:d=4','-vf',vf,'-pix_fmt','yuv420p',f'{d}/{o}.mp4'],check=True);mk('good','null');mk('black',"drawbox=enable='between(n,40,55)':color=black:t=fill");mk('hold',"tpad=stop_mode=clone:stop_duration=2");mk('flash',"drawbox=enable='eq(n,48)':color=white:t=fill")

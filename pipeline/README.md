@@ -3,7 +3,7 @@ These are the scripts that made the newest scene, copied as they run. They were 
 
 | Folder | What | State |
 |---|---|---|
-| `film/` | performance, contacts, faces, cloth, set, cameras, render, sound mix | restored and run on Dec 31: `film.py`, `perf2.py`, `render.py`, `qc.py`, `qcs.py`, `wristcheck.py`. `mix.py` and `voice.py` need the private voices; not rerun |
+| `film/` | performance, contacts, faces, cloth, set, cameras, render, sound mix | restored and run on Dec 31: `film.py`, `perf2.py`, `render.py`, `qc.py`, `qcs.py`, `wristcheck.py`, `mix.py` (same sound report as the saved one). `voice.py` was not rerun. Both use the private voices, which `setup_workspace.sh` copies from the shared folder |
 | `characters/` | bodies, clothes, shoes, cloth, outfits | made the approved looks; needs the source body and is slow to set up again |
 | `faces/` | movement added to the original heads | made the 51 face shapes; needs the source heads |
 | `sound/` | sound library cutter, placement, sync check, list of CC0 sources | used for the last mixes |

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Rebuilds the working folders for the newest saved scene, so it can be checked, changed or drawn. Free tools only; about 2 minutes.
 # usage: tools/setup_workspace.sh [shared folder] [film folder, default /root/d7]
-# Needs the project's shared folder (characters, movement data, set). Voices are private and are only linked, never copied into the repository.
+# Needs the project's shared folder (characters, movement data, set). Voices and the sound engine are private: copied to the machine, never into the repository.
 set -euo pipefail
 R=$(cd "$(dirname "$0")/.." && pwd); W=${1:-/mnt/project-files}; B=$W/blender-film; A=$B/asset-first; G=${2:-/root/d7}; H=$(dirname "$G")
 test -d "$A/data/film-v8-wip" || { echo "shared folder not found: $W"; exit 1; }
@@ -15,6 +15,8 @@ cp "$D/final-characters/will_final.blend" "$G/w2h_actor.blend" & cp "$D/final-ch
 cp "$G/w2h_rig.npz" "$G/w2_rig.npz"; cp "$G/i3f_rig.npz" "$G/i3_rig.npz"   # same joints, only the resting pose differs
 cp "$B/set/set.blend" "$H/bl/"; cp "$B"/round2/motion/*.bvh "$H/bl/bvh/"; for f in "$B"/motion/source-clips/*.bvh; do cp -n "$f" "$H/bl/bvh/" || true; done
 L=$W/low-water-film/production-system/sound; cp "$R/pipeline/sound/place.py" "$H/s/"; cp "$L"/library/* "$H/s/lib/"; cp "$L"/takes/* "$H/s/takes/"
+M=${MIX_HOME:-/home/claude/lw}; X=$W/low-water-film/source-audio; mkdir -p "$M"/film_audio/stems "$M/audio"   # sound engine and private voices for mix.py: from the shared folder only
+cp "$X"/* "$M/film_audio/"; cp "$X"/{lib,mix_lw}.py "$M/audio/"
 ls "$G" | wc -l | xargs echo "files in $G:"
 echo "next: cd $G && python film.py      (6 s, writes film.blend). Then: python render.py out 512 288 6 0 1 4 \"110 430\"  for two rough test frames."
 echo "skirt.npy is not saved: without it the skirt keeps its resting shape. python skirt.py makes it (about 20 minutes)."
