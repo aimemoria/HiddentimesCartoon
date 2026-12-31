@@ -15,6 +15,8 @@ def check(names,V,limit=36):
     b=[i for i,k in enumerate(n) if k.startswith('eyeBlink')];gap=blinks=None
     if b:
         c=V[b].mean(0)>.5;s=np.where(np.diff(c.astype(int))==1)[0]+1;blinks=len(s);e=np.r_[0,s,F];gap=int(np.diff(e).max())
+        d=np.diff(s)
+        if len(d)>=5 and d.std()/d.mean()<.12:out.append(('FAULT',f'blinks repeat like a clock, every {d.mean()/24:.1f} s'))
         if gap>240:out.append(('LOOK',f'no blink for {gap/24:.0f} s'))
     if V.max()>1.6:out.append(('LOOK',f'{n[int(V.max(1).argmax())]} reaches {V.max():.2f}, check for a distorted face'))
     return out,dict(longest_still_frames=best,ends=at,blinks=blinks,longest_blink_gap=gap,mean_change=round(float(v.mean()),3))

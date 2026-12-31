@@ -5,7 +5,7 @@ from pathlib import Path
 R=Path(__file__).resolve().parents[1];bad=[];S=sorted((R/'.claude/skills').glob('*/SKILL.md'));say=lambda p,m:bad.append(f'{p}: {m}')
 W=('Approved','Measured','Partly proven','Research','Untested','Rejected','Limited','Not approved','Not working yet')
 NAMES={p.name for p in R.rglob('*') if p.is_file() and '.git' not in p.parts[len(R.parts):][:1]}
-OK={'score.json','times.txt','report.json','props.npz','skirt.npy','film.blend','script.md','mix.wav','out.wav','stems.npz','shot.json','clip.mp4','set.blend','FACE.npz'}
+OK={'score.json','lips.json','plan.json','times.txt','report.json','props.npz','skirt.npy','film.blend','script.md','mix.wav','out.wav','stems.npz','shot.json','clip.mp4','set.blend','FACE.npz'}
 if len(S)!=8:say('skills',f'{len(S)} found, 8 expected')
 for p in S:
     t=p.read_text();n=p.parent.name;m=re.match(r'---\nname: (\S+)\ndescription: (.+)\n---\n',t)

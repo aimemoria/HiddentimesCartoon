@@ -12,4 +12,6 @@ These are the scripts that made the newest scene, copied as they run. They were 
 
 `film/perf.py`, `stole.py` and the `cmp`, `hr0`, `patch1`, `h5`, `dev` helpers are kept for reference only.
 
+Added on Dec 31 from the approved playbook techniques, run on the tea scene: `film/grey.py` (grey draft), `film/movement_test.py` (standard 10-second test), `film/room_stills.py` (the empty room). They only read the film; they change nothing in it.
+
 The production scripts keep changing. After an approval, run `tools/refresh_pipeline.sh`.

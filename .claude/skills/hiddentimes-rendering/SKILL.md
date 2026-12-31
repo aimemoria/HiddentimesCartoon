@@ -11,10 +11,11 @@ description: Rendering, machine time, file handling and cost control for HiddenT
 
 ## The cheapest order
 1. Checks on numbers (seconds, no pictures).
-2. One frame per shot at 512x288, 6 samples.
-3. Every 12th frame, then rough video at 512x288. **Owner sees this.**
-4. Two or three full-quality test frames, timed.
-5. Full render only after a yes. Coarse frames first, so a problem shows early.
+2. **Grey draft, always before colour, hair and cloth**: `grey.py`, one frame per shot, then every second frame. Movement, framing and timing are settled here.
+3. One colour frame per shot at 512x288, 6 samples.
+4. Every 12th frame, then rough video at 512x288. **Owner sees this.**
+5. Two or three full-quality test frames, timed.
+6. Full render only after a yes. Coarse frames first, so a problem shows early.
 
 ## Restore the scene on a new machine
 ```
@@ -25,6 +26,12 @@ python render.py out 512 288 6 0 2 2 & python render.py out 512 288 6 1 2 2 &
 python .claude/skills/hiddentimes-rendering/scripts/render_plan.py /root/d7/out --frames 708 --film-seconds 600
 ```
 `render.py OUT W H SAMPLES PART PARTS THREADS ["frames"]` skips finished frames, writes through a temporary name and logs seconds per frame in `times.txt`. `go.sh` does coarse frames first.
+
+Grey draft, in the film folder (4 cores, two runs side by side; about 24 minutes for the whole 29.5 s scene, 12 with every second frame):
+```
+python grey.py grey 0 2 2 "" 2 & python grey.py grey 1 2 2 "" 2 &
+```
+It cannot judge skin, hair, light, fabric or gaze (the eyes are painted).
 
 ## Measured on the free 4-core machine
 | Setting | Seconds a frame |
@@ -49,6 +56,7 @@ At 35 s a frame, a 10-minute film is 14,400 frames and about 140 hours of drawin
 |---|---|---|
 | Free CPU rendering in Cycles, resumable | **Measured** | v5 to v8 |
 | Restore from saved files | **Measured**: scene rebuilt, movement data identical, two frames drawn | Dec 31 2026 |
+| Grey draft before colour (`grey.py`) | **Approved** as a rule (owner, Dec 31 2026); tool **Measured**: about 2 s a frame on 4 cores, against 39 s at full quality; all 12 shots of the tea scene readable | Dec 31 |
 | Rough preview before the long render | **Approved** as a permanent rule | owner, Dec 30 |
 | Low samples with the denoiser | **Measured**, picture quality still to be judged at full size | |
 | Rented GPU for Blender | **Untested**: the draft script never ran, does not fit the newest scene and could overshoot its spending limit, so it is left out. A new one must check the budget before each batch. $17 to $38 a film was an estimate from guessed speeds | Dec 29 |

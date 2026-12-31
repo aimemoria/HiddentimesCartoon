@@ -24,6 +24,14 @@ Read `PRODUCTION_STANDARDS.md` sections 3 and 4 first. How the status words work
 
 Files: `data/final-characters/{will,ina}_final.blend` in the shared folder `/mnt/project-files/blender-film/asset-first/`, also on branch `claude/project-thread-dn5cjx` (split; rebuild with `character-work/restore_files.py`). Source heads: branch `asset-first-handoff`, `plan-a-assets/`.
 
+## Originals
+`approved.json` lists one numbered original for each asset and state. **Every edit starts from the original, never from an edited copy.** A new approved version gets the next number; the old one stays.
+```
+python .claude/skills/hiddentimes-characters/scripts/approved.py check
+python .claude/skills/hiddentimes-characters/scripts/approved.py add will-dressed PATH --status approved --date 2027-01-01 --note "how the owner said yes"
+```
+`current` means newest but still waiting for a yes. Paths are inside the shared folder `/mnt/project-files/blender-film/`. After a body change also run the movement test (skill `hiddentimes-movement`).
+
 ## How to
 - **Check a finished character**: `python scripts/inspect_character.py will_final.blend ina_final.blend` (skeleton, 30 finger bones, 51 face shapes, packed pictures).
 - **Give an original head movement**: `pipeline/faces/build.py` cuts the untouched mesh along lash and lip lines and adds 51 shapes; `muscle.py` moves skin the way each muscle pulls it; `ohead.py` puts the head on a dressed body. Gaze slides the painted iris by shader (`gazeL`, `gazeR`).
@@ -36,6 +44,7 @@ Files: `data/final-characters/{will,ina}_final.blend` in the shared folder `/mnt
 ## Status of each technique
 | Technique | Status | Evidence |
 |---|---|---|
+| One numbered original per asset (`approved.py`) | **Approved** as a rule (owner, Dec 31 2026); tool **Measured**: 7 files match | Dec 31 |
 | Grab3D original faces and proportions | **Approved** | owner, Dec 29 2026 |
 | Whole-body looks, previews 17 to 25 | **Approved** ("excellent job", liked) apart from hands and hair | owner, Dec 30 |
 | Relaxed dress with visible weave | **Approved** (liked) | owner, Dec 30 |

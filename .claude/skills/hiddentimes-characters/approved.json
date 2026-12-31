@@ -1,0 +1,59 @@
+{
+ "will-face": [
+  {
+   "version": 1,
+   "status": "approved",
+   "date": "2026-12-29",
+   "note": "owner approved the original face and proportions",
+   "files": {
+    "asset-first/data/source-heads/Will_src.npz": "fe1254b3bf7cdf28644731498d0da49bc0d835fc2f71e0be7216d013f5433cbd",
+    "asset-first/data/source-heads/Will_basecolor.png": "affacff0ec98e64eef55b0dec3c61287035a8b2ac8e02ecc8544e3ba081449db"
+   }
+  }
+ ],
+ "ina-face": [
+  {
+   "version": 1,
+   "status": "approved",
+   "date": "2026-12-29",
+   "note": "owner approved the original face and proportions",
+   "files": {
+    "asset-first/data/source-heads/Ina_src.npz": "dccd480176326d19ee3d80cfa0cd531bb996c365de06331e78cba5b3fca45d87",
+    "asset-first/data/source-heads/Ina_basecolor.png": "d6e50c30bff733b4108de385024ac2b186c578c5bf1ee8776ada136ee33b7b8d"
+   }
+  }
+ ],
+ "will-dressed": [
+  {
+   "version": 1,
+   "status": "current",
+   "date": "2026-12-30",
+   "note": "whole look liked Dec 30; hands and hair still waiting for a yes",
+   "files": {
+    "asset-first/data/final-characters/will_final.blend": "02e1155966280b14317284409baabde13abc3c2872296b12f653964e3a2b697d"
+   }
+  }
+ ],
+ "ina-dressed": [
+  {
+   "version": 1,
+   "status": "current",
+   "date": "2026-12-30",
+   "note": "whole look liked Dec 30; hands and her figure in movement still waiting for a yes",
+   "files": {
+    "asset-first/data/final-characters/ina_final.blend": "1b9b512afb0b21e9c0de27fa1d7a0c27b0308e0c19f4cc6930306a3c98792c9b"
+   }
+  }
+ ],
+ "kitchen-set": [
+  {
+   "version": 1,
+   "status": "current",
+   "date": "2026-12-31",
+   "note": "used in the tea scene; the dresser, fire, rain and candle are added by film.py; no separate verdict",
+   "files": {
+    "set/set.blend": "b84b4cf9d33b430440e20d62d573804337ac1ff0780d536cb072b25b696f12c0"
+   }
+  }
+ ]
+}
