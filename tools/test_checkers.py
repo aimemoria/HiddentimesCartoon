@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Proves that the checkers still catch faults: small made-up examples, one good and one bad for each. Runs in seconds, needs no project data."""
+import sys,json,math,subprocess,tempfile
+from pathlib import Path
+import numpy as np
+R=Path(__file__).resolve().parents[1];K=R/'.claude/skills'
+for k in('quality-control','hands','cinematography','sound','scriptwriting'):sys.path.insert(0,str(K/f'hiddentimes-{k}'/'scripts'))
+import check_body as B,check_face as F,check_objects as O,check_video as V,check_cuts as C,check_sound as S,check_fingers as H,script_stats as T
+from scipy.spatial.transform import Rotation as Ro
+n=0;fail=0
+def t(name,ok):
+    global n,fail;n+=1;fail+=not ok;print('ok  ' if ok else 'FAIL',name)
+# a small stick person: z up, faces -y
+J=['Hips','Spine2','Head'];par=[-1,0,1];pos=[(0,0,1.),(0,0,1.3),(0,0,1.6)]
+def j(a,p,x):J.append(a);par.append(J.index(p));pos.append(x)
+for s,q in(('Left',1),('Right',-1)):
+    j(s+'Arm','Spine2',(.18*q,0,1.45));j(s+'ForeArm',s+'Arm',(.20*q,0,1.17));j(s+'Hand',s+'ForeArm',(.12*q,-.2,1.05))
+    for i,f in enumerate(('Index','Middle','Ring','Pinky')):
+        for k in(1,2,3):j(f'{s}Hand{f}{k}',s+'Hand' if k==1 else f'{s}Hand{f}{k-1}',(.12*q-(.05+.03*k)*q,-.24-.006*k*k,1.05+.025-.017*i))
+    j(s+'HandThumb3',s+'Hand',(.09*q,-.23,1.10));j(s+'ToeBase','Hips',(.1*q,-.1,.02))
+M=np.tile(np.eye(4),(len(J),1,1));M[:,:3,3]=pos;tail=M[:,:3,3]+[0,-.02,-.012];rig=dict(n=np.array(J),par=np.array(par),M=M,tail=tail);N=120;f=np.arange(N);I={k:i for i,k in enumerate(J)}
+rot=lambda ax,a:Ro.from_rotvec(np.outer(a,ax)).as_matrix()
+def act():
+    L=np.tile(np.eye(3),(N,len(J),1,1));L[:,I['Spine2']]=rot([1,0,0],-.06*np.sin(f/9));L[:,I['Head']]=rot([0,0,1],.12*np.sin(f/11));return dict(L=L,r=np.tile(np.array(pos[0],float),(N,1))+np.c_[.01*np.sin(f/20),0*f,0*f])
+has=lambda r,k:any(k in x['check'] and x['level']=='FAULT' for x in r['findings'])
+g=B.check(rig,act());t('body: calm person has no fault',g['verdict']!='FAULT')
+d=act();d['L'][40:90]=d['L'][40];d['r'][40:90]=d['r'][40];t('body: frozen stretch found',has(B.check(rig,d),'frozen'))
+d=act();d['r'][60:]+=[.4,0,0];t('body: teleport found',has(B.check(rig,d),'sudden'))
+d=act();d['L'][:,I['LeftHand']]=rot([-.08,-.2,-.12]/np.linalg.norm([.08,.2,.12]),np.full(N,2.6));t('body: flipped wrist found',has(B.check(rig,d),'wrist'))
+d=act();d['L'][:,I['Spine2']]=rot([0,1,0],np.full(N,.5));t('body: sideways lean found',has(B.check(rig,d),'lean'))
+sc=dict(contacts=dict(x=dict(Left=[[5,100]])));d=act();d['r'][:,0]+=f*.002;t('body: sliding foot found',has(B.check(rig,d,sc,'x',1.),'foot'));t('body: feet not judged without a scale',not has(B.check(rig,d,sc,'x'),'foot'))
+ok=H.check(rig,act())[0];t('fingers: thumbs on top pass',not any('underneath' in x[1] for x in ok))
+d=act()
+for s in('Left','Right'):d['L'][:,I[s+'Hand']]=rot([0,1,0],np.full(N,np.pi))
+t('fingers: thumbs underneath found',any('underneath' in x[1] for x in H.check(rig,d)[0]))
+d=act()
+for s in('Left','Right'):
+    for q in H.Q:
+        for k in(1,2,3):d['L'][:,I[f'{s}Hand{q}{k}']]=rot([0,0,1],np.full(N,1.2))
+t('fingers: claw found',any(x[0]=='FAULT' for x in H.check(rig,d)[0]))
+nm=['eyeBlinkLeft','browUp','cheek','mouthL','mouthR'];g=np.arange(240);v=np.array([(g%80<4)*1.]+[.2+.12*np.sin(g/(4+i)) for i in range(4)]);t('face: living face passes',not F.check(nm,v)[0]);w=v.copy();w[1:,60:150]=w[1:,60:61];t('face: frozen face found',any(x[0]=='FAULT' for x in F.check(nm,w)[0]))
+p=np.zeros((200,3));p[50:]=[.2,0,0];q=p.copy();q[50:70]=np.linspace(0,1,20)[:,None]*[.2,0,0];t('objects: carried cup passes',not O.check(dict(c=q),dict(c=[(50,71)])));t('objects: cup that moves alone found',bool(O.check(dict(c=q),dict(c=[]))));t('objects: missing cup found',bool(O.check({},dict(c=[]))));t('objects: jump found',bool(O.check(dict(c=p),dict(c=[(50,71)]))))
+s0=[('a',0,48,(2,0,1.5),(2,0,1.5),(0,0,1),(0,0,1),35),('b',48,120,(1,1.5,1.5),(1,1.5,1.5),(0,0,1),(0,0,1),25)];t('cuts: good plan passes',not C.check(s0,120)[0]);s1=[s0[0],('b',50,120)+s0[1][3:]];t('cuts: gap found',any(x[0]=='FAULT' for x in C.check(s1,120)[0]));t('cuts: crossed line found',any('line' in x[1] for x in C.check([s0[0],s0[1],('c',120,170,(-2,-3,1.5),(-2,-3,1.5),(0,0,1),(0,0,1),30)],170,(-1,0,3,0.1))[0]))
+sr=48000;x=np.random.default_rng(1).normal(size=sr*4)*.001
+for a in(1.,2.5):i=int(a*sr);x[i:i+2400]+=np.random.default_rng(2).normal(size=2400)*np.exp(-np.arange(2400)/400)*.15
+ev=lambda o:[dict(sound='knock',frame=int(a*24),time=a+o) for a in(1.,2.5)];r,m=S.check(x,sr,ev(0));t('sound: hits on their frame pass',not r and m['clear']==2);t('sound: hits 3 frames late found',len(S.check(x,sr,ev(-3/24))[0])==2)
+z=T.read('## 1. A\n*He stops. He looks.*\n**WILL (quiet):** There is always tea.\n');t('script: words and actions counted',z[0]['words']['WILL']==4 and z[0]['actions']==2)
+with tempfile.TemporaryDirectory() as d:
+    mk=lambda o,vf:subprocess.run(['ffmpeg','-y','-v','error','-f','lavfi','-i','testsrc2=s=320x180:r=24:d=4','-vf',vf,'-pix_fmt','yuv420p',f'{d}/{o}.mp4'],check=True);mk('good','null');mk('black',"drawbox=enable='between(n,40,55)':color=black:t=fill");mk('hold',"tpad=stop_mode=clone:stop_duration=2");mk('flash',"drawbox=enable='eq(n,48)':color=white:t=fill")
+    fl=lambda o:[m for l,m in V.check(f'{d}/{o}.mp4')[0] if l=='FAULT'];t('video: good clip passes',not fl('good'));t('video: black found',any('black' in m for m in fl('black')));t('video: frozen picture found',any('still' in m for m in fl('hold')));t('video: flash found',any('flash' in m for m in fl('flash')))
+print(f'{n-fail} of {n} passed');sys.exit(bool(fail))

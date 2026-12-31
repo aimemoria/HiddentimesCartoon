@@ -1,0 +1,303 @@
+{
+ "knock-door-1.wav": {
+  "from": "Door Open and Close - Close Mic.wav",
+  "link": "http://www.freesound.org/people/E-Audio/sounds/118624/",
+  "licence": "CC0",
+  "clip": "2-118624-A",
+  "at": 0.1
+ },
+ "knock-door-2.wav": {
+  "from": "Door Open and Close - Close Mic.wav",
+  "link": "http://www.freesound.org/people/E-Audio/sounds/118624/",
+  "licence": "CC0",
+  "clip": "2-118624-A",
+  "at": 0.3
+ },
+ "knock-door-3.wav": {
+  "from": "Door Open and Close - Close Mic.wav",
+  "link": "http://www.freesound.org/people/E-Audio/sounds/118624/",
+  "licence": "CC0",
+  "clip": "2-118624-A",
+  "at": 0.5
+ },
+ "step-hard-shoe-1.wav": {
+  "from": "Footsteps in Factory Hall on Wood and Concrete.wav",
+  "link": "http://www.freesound.org/people/RutgerMuller/sounds/155858/",
+  "licence": "CC0",
+  "clip": "1-155858-E",
+  "at": 0.4
+ },
+ "step-hard-shoe-2.wav": {
+  "from": "Footsteps in Factory Hall on Wood and Concrete.wav",
+  "link": "http://www.freesound.org/people/RutgerMuller/sounds/155858/",
+  "licence": "CC0",
+  "clip": "1-155858-E",
+  "at": 0.94
+ },
+ "step-hard-shoe-3.wav": {
+  "from": "Footsteps in Factory Hall on Wood and Concrete.wav",
+  "link": "http://www.freesound.org/people/RutgerMuller/sounds/155858/",
+  "licence": "CC0",
+  "clip": "1-155858-E",
+  "at": 1.48
+ },
+ "step-hard-shoe-4.wav": {
+  "from": "Footsteps in Factory Hall on Wood and Concrete.wav",
+  "link": "http://www.freesound.org/people/RutgerMuller/sounds/155858/",
+  "licence": "CC0",
+  "clip": "1-155858-E",
+  "at": 2.01
+ },
+ "step-hard-shoe-5.wav": {
+  "from": "Footsteps in Factory Hall on Wood and Concrete.wav",
+  "link": "http://www.freesound.org/people/RutgerMuller/sounds/155858/",
+  "licence": "CC0",
+  "clip": "1-155858-E",
+  "at": 2.56
+ },
+ "step-hard-shoe-6.wav": {
+  "from": "Footsteps in Factory Hall on Wood and Concrete.wav",
+  "link": "http://www.freesound.org/people/RutgerMuller/sounds/155858/",
+  "licence": "CC0",
+  "clip": "1-155858-E",
+  "at": 3.1
+ },
+ "step-hard-shoe-7.wav": {
+  "from": "Footsteps in Factory Hall on Wood and Concrete.wav",
+  "link": "http://www.freesound.org/people/RutgerMuller/sounds/155858/",
+  "licence": "CC0",
+  "clip": "1-155858-E",
+  "at": 3.64
+ },
+ "step-hard-shoe-8.wav": {
+  "from": "Footsteps in Factory Hall on Wood and Concrete.wav",
+  "link": "http://www.freesound.org/people/RutgerMuller/sounds/155858/",
+  "licence": "CC0",
+  "clip": "1-155858-E",
+  "at": 4.18
+ },
+ "step-hard-shoe-9.wav": {
+  "from": "Footsteps in Factory Hall on Wood and Concrete.wav",
+  "link": "http://www.freesound.org/people/RutgerMuller/sounds/155858/",
+  "licence": "CC0",
+  "clip": "1-155858-C",
+  "at": 0.21
+ },
+ "step-hard-shoe-10.wav": {
+  "from": "Footsteps in Factory Hall on Wood and Concrete.wav",
+  "link": "http://www.freesound.org/people/RutgerMuller/sounds/155858/",
+  "licence": "CC0",
+  "clip": "1-155858-C",
+  "at": 0.78
+ },
+ "step-hard-shoe-11.wav": {
+  "from": "Footsteps in Factory Hall on Wood and Concrete.wav",
+  "link": "http://www.freesound.org/people/RutgerMuller/sounds/155858/",
+  "licence": "CC0",
+  "clip": "1-155858-C",
+  "at": 1.33
+ },
+ "step-hard-shoe-12.wav": {
+  "from": "Footsteps in Factory Hall on Wood and Concrete.wav",
+  "link": "http://www.freesound.org/people/RutgerMuller/sounds/155858/",
+  "licence": "CC0",
+  "clip": "1-155858-C",
+  "at": 1.79
+ },
+ "step-hard-shoe-13.wav": {
+  "from": "Footsteps in Factory Hall on Wood and Concrete.wav",
+  "link": "http://www.freesound.org/people/RutgerMuller/sounds/155858/",
+  "licence": "CC0",
+  "clip": "1-155858-C",
+  "at": 2.38
+ },
+ "step-hard-shoe-14.wav": {
+  "from": "Footsteps in Factory Hall on Wood and Concrete.wav",
+  "link": "http://www.freesound.org/people/RutgerMuller/sounds/155858/",
+  "licence": "CC0",
+  "clip": "1-155858-C",
+  "at": 3.48
+ },
+ "step-hard-shoe-15.wav": {
+  "from": "Footsteps in Factory Hall on Wood and Concrete.wav",
+  "link": "http://www.freesound.org/people/RutgerMuller/sounds/155858/",
+  "licence": "CC0",
+  "clip": "1-155858-C",
+  "at": 4.0
+ },
+ "step-soft-wood-1.wav": {
+  "from": "footsteps on wood",
+  "link": "http://www.freesound.org/people/Mydo1/sounds/198962/",
+  "licence": "CC0",
+  "clip": "4-198962-B",
+  "at": 0.06
+ },
+ "step-soft-wood-2.wav": {
+  "from": "footsteps on wood",
+  "link": "http://www.freesound.org/people/Mydo1/sounds/198962/",
+  "licence": "CC0",
+  "clip": "4-198962-B",
+  "at": 0.6
+ },
+ "step-soft-wood-3.wav": {
+  "from": "footsteps on wood",
+  "link": "http://www.freesound.org/people/Mydo1/sounds/198962/",
+  "licence": "CC0",
+  "clip": "4-198962-B",
+  "at": 1.23
+ },
+ "step-soft-wood-4.wav": {
+  "from": "footsteps on wood",
+  "link": "http://www.freesound.org/people/Mydo1/sounds/198962/",
+  "licence": "CC0",
+  "clip": "4-198962-B",
+  "at": 1.84
+ },
+ "step-soft-wood-5.wav": {
+  "from": "footsteps on wood",
+  "link": "http://www.freesound.org/people/Mydo1/sounds/198962/",
+  "licence": "CC0",
+  "clip": "4-198962-B",
+  "at": 2.46
+ },
+ "step-soft-wood-6.wav": {
+  "from": "footsteps on wood",
+  "link": "http://www.freesound.org/people/Mydo1/sounds/198962/",
+  "licence": "CC0",
+  "clip": "4-198962-B",
+  "at": 3.12
+ },
+ "door-creak-heavy-1.wav": {
+  "from": "Knakande d\\xf6rr.wav",
+  "link": "http://www.freesound.org/people/Ryding/sounds/94355/",
+  "licence": "CC0",
+  "clip": "3-94355-A",
+  "at": 0.27
+ },
+ "door-creak-long-1.wav": {
+  "from": "CrDr_007.wav",
+  "link": "http://www.freesound.org/people/tec%20studios/sounds/107122/",
+  "licence": "CC0",
+  "clip": "4-107122-A",
+  "at": 0.05
+ },
+ "door-creak-squeal-1.wav": {
+  "from": "door hinge squeak creak o,c.aiff",
+  "link": "http://www.freesound.org/people/kyles/sounds/51805/",
+  "licence": "CC0",
+  "clip": "1-51805-A",
+  "at": 0.7
+ },
+ "wood-crack-1.wav": {
+  "from": "kast_extreem_kraken.mp3",
+  "link": "http://www.freesound.org/people/stijnjobse/sounds/103401/",
+  "licence": "CC0",
+  "clip": "3-103401-A",
+  "at": 0.35
+ },
+ "wood-crack-2.wav": {
+  "from": "kast_extreem_kraken.mp3",
+  "link": "http://www.freesound.org/people/stijnjobse/sounds/103401/",
+  "licence": "CC0",
+  "clip": "3-103401-A",
+  "at": 0.9
+ },
+ "wood-crack-3.wav": {
+  "from": "kast_extreem_kraken.mp3",
+  "link": "http://www.freesound.org/people/stijnjobse/sounds/103401/",
+  "licence": "CC0",
+  "clip": "3-103401-A",
+  "at": 2.2
+ },
+ "breath-1.wav": {
+  "from": "breath.wav",
+  "link": "http://www.freesound.org/people/UncleSigmund/sounds/30709/",
+  "licence": "CC0",
+  "clip": "1-30709-A",
+  "at": 0.0
+ },
+ "breath-2.wav": {
+  "from": "breath.wav",
+  "link": "http://www.freesound.org/people/UncleSigmund/sounds/30709/",
+  "licence": "CC0",
+  "clip": "1-30709-A",
+  "at": 1.75
+ },
+ "breath-3.wav": {
+  "from": "breath.wav",
+  "link": "http://www.freesound.org/people/UncleSigmund/sounds/30709/",
+  "licence": "CC0",
+  "clip": "1-30709-A",
+  "at": 3.35
+ },
+ "breath-scared-1.wav": {
+  "from": "Breathing_scared.wav",
+  "link": "http://www.freesound.org/people/Adam_N/sounds/166125/",
+  "licence": "CC0",
+  "clip": "3-166125-A",
+  "at": 0.0
+ },
+ "breath-scared-2.wav": {
+  "from": "Breathing_scared.wav",
+  "link": "http://www.freesound.org/people/Adam_N/sounds/166125/",
+  "licence": "CC0",
+  "clip": "3-166125-A",
+  "at": 1.0
+ },
+ "rain-indoors.wav": {
+  "from": "RAIN indoors.ogg",
+  "link": "http://www.freesound.org/people/bsyapril88/sounds/72970/",
+  "licence": "CC0",
+  "clip": "2-72970-A",
+  "at": 0,
+  "loop": true
+ },
+ "rain-outside.wav": {
+  "from": "medium heavey rain.wav",
+  "link": "http://www.freesound.org/people/Walter_Odington/sounds/26222/",
+  "licence": "CC0",
+  "clip": "1-26222-A",
+  "at": 0,
+  "loop": true
+ },
+ "rain-close.wav": {
+  "from": "rain.MP3",
+  "link": "http://www.freesound.org/people/Mafon2/sounds/160999/",
+  "licence": "CC0",
+  "clip": "4-160999-A",
+  "at": 0,
+  "loop": true
+ },
+ "fire.wav": {
+  "from": "Fire Crackling 01.wav",
+  "link": "http://www.freesound.org/people/kingsrow/sounds/181563/",
+  "licence": "CC0",
+  "clip": "4-181563-A",
+  "at": 0,
+  "loop": true
+ },
+ "fire-soft.wav": {
+  "from": "Foc.WAV",
+  "link": "http://www.freesound.org/people/Everard/sounds/17808/",
+  "licence": "CC0",
+  "clip": "1-17808-A",
+  "at": 0,
+  "loop": true
+ },
+ "wind.wav": {
+  "from": "roaring wind.aiff",
+  "link": "http://www.freesound.org/people/klangfabrik/sounds/117773/",
+  "licence": "CC0",
+  "clip": "5-117773-A",
+  "at": 0,
+  "loop": true
+ },
+ "clock.wav": {
+  "from": "Old Scots Clock - Ticking.wav",
+  "link": "http://www.freesound.org/people/fauxpress/sounds/42139/",
+  "licence": "CC0",
+  "clip": "1-42139-A",
+  "at": 0,
+  "loop": true
+ }
+}
