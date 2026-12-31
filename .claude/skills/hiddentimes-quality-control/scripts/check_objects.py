@@ -13,7 +13,7 @@ def check(z,allow,step=.06,eps=2e-4):
         if p.ndim!=2:out.append((k,'is not a position per frame'));continue
         if not np.isfinite(p).all():out.append((k,f'has no position in frame {int(np.where(~np.isfinite(p).all(1))[0][0])}'));continue
         d=np.linalg.norm(np.diff(p,axis=0),axis=1);ok=np.zeros(len(d),bool)
-        for a,b in iv:ok[max(a-1,0):b+1]=True
+        for a,b in iv:ok[max(a-1,0):b]=True   # step i leads from frame i to i+1: the last allowed step arrives at b
         m=np.where((d>eps)&~ok)[0]
         if len(m):out.append((k,f'moves by itself in {len(m)} frames, first at {m[0]+1}, up to {d[m].max()*1000:.1f} mm a frame'))
         i=int(d.argmax()) if len(d) else 0;nb=np.r_[d[max(0,i-3):i],d[i+1:i+4]]

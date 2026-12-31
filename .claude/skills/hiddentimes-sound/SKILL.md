@@ -46,6 +46,7 @@ CC0 library (steps on wood and hard shoe, knocks, creaks, cracks, breath, rain, 
 | Synthetic knocks, robotic or looped sounds | **Rejected** | owner, Dec 28 |
 
 ## Lessons
+- Known fault in the Dec 30 tea-scene mix: steps for Will at frames 12, 28, 60 and 72 come from the older movement. His feet stay planted now, so those steps must go. Take every step from `score.json`, as Ina's already are.
 - Place the loud onset on the frame, not the start of the file.
 - A deep, polished master cannot hide a wrong or late sound.
 - Cups need three sounds: dull wood knock, short stoneware ring, tea damping it.

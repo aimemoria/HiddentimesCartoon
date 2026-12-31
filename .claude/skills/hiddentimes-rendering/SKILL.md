@@ -51,7 +51,7 @@ At 35 s a frame, a 10-minute film is 14,400 frames and about 140 hours of drawin
 | Restore from saved files | **Measured**: scene rebuilt, movement data identical, two frames drawn | Dec 31 2026 |
 | Rough preview before the long render | **Approved** as a permanent rule | owner, Dec 30 |
 | Low samples with the denoiser | **Measured**, picture quality still to be judged at full size | |
-| Rented GPU for Blender (`pipeline/older-tools/modal_render.py`) | **Untested**: never run. $17 to $38 a film was an estimate from guessed speeds | Dec 29 |
+| Rented GPU for Blender | **Untested**: the draft script never ran, does not fit the newest scene and could overshoot its spending limit, so it is left out. A new one must check the budget before each batch. $17 to $38 a film was an estimate from guessed speeds | Dec 29 |
 | EEVEE on a GPU | **Untested**; without a GPU it was about 10 times slower | |
 | AI repaint over Blender pictures | **Untested** | |
 | AI video per shot (LTX-2.5) | **Partly proven**: about $0.10 to $0.15 a shot in free credit; unreliable acting and objects | Dec 28 |

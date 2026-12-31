@@ -8,7 +8,7 @@ These are the scripts that made the newest scene, copied as they run. They were 
 | `faces/` | movement added to the original heads | made the 51 face shapes; needs the source heads |
 | `sound/` | sound library cutter, placement, sync check, list of CC0 sources | used for the last mixes |
 | `shot-checker/` | checks AI-made shots from the picture | needs mediapipe models from the shared folder |
-| `older-tools/` | useful parts of the previous round | `modal_render.py` has **never been run** and costs money or credit |
+| `older-tools/` | useful parts of the previous round | used in round 2 |
 
 `film/perf.py`, `stole.py` and the `cmp`, `hr0`, `patch1`, `h5`, `dev` helpers are kept for reference only.
 
