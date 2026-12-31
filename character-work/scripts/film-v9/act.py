@@ -47,7 +47,7 @@ class Act:
             q=gf(c[:,k],1.2)+s.noise(.022,10+2*k,seed+k)
             for j,m in enumerate(J):
                 rv=x*(np.maximum(q,-.05)*m)[:,None]
-                if j==0:rv=rv+n*(np.radians((-11.5,0.,6.5,16.)[k])*(-1 if sd=='Right' else 1)*(1-.5*np.clip(q,0,1)))[:,None]   # resting fingers lie together, not fanned
+                if j==0:rv=rv+n*(np.radians((-14.5,0.,9.,21.)[k])*(-1 if sd=='Right' else 1)*(1-.5*np.clip(q,0,1)))[:,None]   # resting fingers lie together, not fanned
                 L[:,s.I[f'{sd}Hand{nm}{j+1}']]=Ro.from_rotvec(rv).as_matrix()
         t=gf(np.broadcast_to(thumb,(s.NF,)).astype(float),1.2)+s.noise(.03,14,seed+6)
         for j,(m1,m2) in enumerate(((.33,.35),(.30,0.),(.36,0.))):L[:,s.I[f'{sd}HandThumb{j+1}']]=Ro.from_rotvec((x*m1+d*(m2 if sd=='Right' else -m2)*-1)*t[:,None]+(n*thumbin[:,None]*(.5 if j==0 else 0)*(1 if sd=='Right' else -1))).as_matrix()

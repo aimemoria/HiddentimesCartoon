@@ -8,7 +8,7 @@ Updated December 31, 2026. **Work in progress, not approved as final.** Rules: [
 GitHub refuses files over 100 MB, so these files are stored in `file-parts/`. The script joins them and checks that they are identical to the originals. They were saved on December 30 and are not approved. Will's newer hair, the detailed hands and the skirt over Ina's hips are in the scripts and previews 29 and 30, not in these two files yet.
 
 ## Characters
-- `previews/`: 29 shows the newest hands, 30 Will's newest hair, 28 Ina's figure and 22 to 25 the faces. No verdict yet on 29 and 30. The others show earlier steps.
+- `previews/`: 31 shows Ina's newest hands, 29 both characters' hands, 30 Will's newest hair, 28 Ina's figure and 22 to 25 the faces. No verdict yet on 29 to 31. The others show earlier steps.
 - `scripts/character-v9/`: the newest `tall.py` (height, neck, Ina's figure) and `newhair.py`. Use these instead of the older copies.
 - `scripts/film-v8-wip/original-faces/`: `ohead.py` and `muscle.py`, newer than the same files in the next folder.
 - `scripts/original-faces-v3/`: `build.py` (cuts the lash and lip lines), `muscle.py` (facial muscles), `ohead.py` (attaches the head, skin layer and tone), `newhair.py` (Will's hair), `tall.py` (height, neck, face width), `exprs.py` (expressions).
@@ -20,7 +20,7 @@ GitHub refuses files over 100 MB, so these files are stored in `file-parts/`. Th
 ## Tea scene (work in progress)
 A 29.5-second scene: 708 frames in 12 shots.
 - `scripts/film-v9/` and `data/film-v9/`: **the newest version, not approved yet.** Upright walk, skirt over the hips, detailed hands (`hands2.py`), and checks for wrists, cup contact, leaning and spread fingers (`wristcheck.py`, `cupcheck.py`, `lean.py`, `splay.py`).
-- `scripts/film-v8-wip/` and `data/film-v8-wip/`: the step before. **Still needed:** version 9 uses its `base.py`, `bvh.py`, `drive.py`, `ground.py`, `life.py` and `mot.py`. Copy version 8 first, then version 9 over it.
+- `scripts/film-v8-wip/` and `data/film-v8-wip/`: the step before, kept for the lip files (`lips.json`, `mouth.npz`, `voice.py`) and `original-faces/`. Version 9 no longer needs its other scripts.
 - The first draft was rejected for stiff movement. Its files are in the history, commit `e61bea6`.
 - Order: `TAG=h prep.py w2`, copy `w2h_actor.blend` to `w2h_actor_v1.blend`, `cuffit.py w2h`, `TAG=f prep.py i3`, `perf2.py`, `wristcheck.py`, `lean.py`, `splay.py`, `faces.py`, `skirt.py` (cloth, about 25 minutes), `film.py`, `cupcheck.py`, `qc.py`, `mix.py` (sound), `render.py` (can be resumed).
 

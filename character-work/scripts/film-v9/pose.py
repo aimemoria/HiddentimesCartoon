@@ -45,10 +45,13 @@ else:
     q=np.array([v.co for v in bpy.data.objects['skirt'].data.vertices]);m=(abs(q[:,0])<.12)&(abs(q[:,2]-1.04)<.02);yf=q[m][:,1].min();print('skirt front y',yf.round(3))
     # folded hands: thumbs on top, right hand resting over the back of the left, wrists almost straight, elbows by the sides
     # low, soft clasp: forearms nearly level, the right hand lies over the left, thumbs on top
-    hand('Left',np.array([.112,yf-.022,1.040]),(-.84,-.05,-.54),(.05,.96,-.16),(.40,.35,-1))
-    hand('Right',np.array([-.112,yf-.048,1.046]),(.84,-.03,-.52),(-.05,.96,-.16),(-.40,.35,-1))
+    PL=eval(os.environ.get('PL','((.098,-.024,1.050),(-.90,-.06,-.42),(.05,.96,-.10))'));PR=eval(os.environ.get('PR','((-.086,-.068,1.058),(.88,.00,-.46),(-.02,.97,-.26))'))
+    hand('Left',np.array(PL[0])+[0,yf,0],PL[1],PL[2],(.40,.35,-1))
+    hand('Right',np.array(PR[0])+[0,yf,0],PR[1],PR[2],(-.40,.35,-1))
 # --- fingers: open the baked bend to a small, uneven curve (OPENF = share of the baked bend that stays at each joint)
-OPENF=dict(Index=(.35,.22,.30),Middle=(.42,.28,.32),Ring=(.42,.30,.34),Pinky=(.40,.30,.34),Thumb=(.7,.6,.5));THC=np.radians(float(os.environ.get('THC',12 if who=='w2' else -35)));THO=float(os.environ.get('THO',0 if who=='w2' else -25));R0={b:Z['dr'][i] for i,b in enumerate(dn)}
+OPENF=dict(Index=(.35,.22,.30),Middle=(.42,.28,.32),Ring=(.42,.30,.34),Pinky=(.40,.30,.34),Thumb=(.7,.6,.5));THC=np.radians(float(os.environ.get('THC',12 if who=='w2' else -22)));THO=float(os.environ.get('THO',0 if who=='w2' else -39))
+XT=dict(Index=6,Ring=5,Pinky=9) if who=='i3' else {}      # fingers lie against each other: a little past parallel, because they taper
+XC=eval(os.environ.get('XC',"dict(Left=(14,14,8),Right=(9,13,8))")) if who=='i3' else {};R0={b:Z['dr'][i] for i,b in enumerate(dn)}
 def first(j):return dn[[k for k in range(len(dn)) if dm[k]==j][0]]
 def ortho(M):u,_,v=np.linalg.svd(M);return u@v
 def relR(b):return ortho(RB[b][:3,:3])@ortho(R0[b][:3,:3]).T
@@ -62,9 +65,9 @@ for s,q in sd.items():
         pr=relR(f'DEF-hand.{s}');new=pr.copy();Wp=np.eye(3);an=[]
         if fn in CLOSE or fn=='Thumb':
             if fn=='Thumb':new=Ro.from_rotvec(mid*np.radians(THO)*(1 if q=='Left' else -1)).as_matrix()@new
-            u=seg0(q,s,fn);u=u-nrm*(u@nrm);u/=np.linalg.norm(u);ang=np.arctan2(np.cross(u,mid)@nrm,u@mid);new=Ro.from_rotvec(nrm*(ang*CLOSE[fn] if fn in CLOSE else np.sign(ang)*THC)).as_matrix()@new;print('GAP',q,fn,np.degrees(ang).round())
+            u=seg0(q,s,fn);u=u-nrm*(u@nrm);u/=np.linalg.norm(u);ang=np.arctan2(np.cross(u,mid)@nrm,u@mid);new=Ro.from_rotvec(nrm*(ang*CLOSE[fn]+np.sign(ang)*np.radians(XT.get(fn,0)) if fn in CLOSE else np.sign(ang)*THC)).as_matrix()@new;print('GAP',q,fn,np.degrees(ang).round())
         for k in range(3):
-            n=f'{q}Hand{fn}{k+1}';cur=relR(first(ix[n]));v=Ro.from_matrix(pr.T@cur).as_rotvec();an.append((round(np.degrees(np.linalg.norm(v))),round(np.degrees(np.linalg.norm(v))*fa[k])));new=new@Ro.from_rotvec(v*fa[k]).as_matrix();W=new@cur.T;d[n]=Wp.T@W;Wp=W;pr=cur
+            n=f'{q}Hand{fn}{k+1}';cur=relR(first(ix[n]));v=Ro.from_matrix(pr.T@cur).as_rotvec();an.append((round(np.degrees(np.linalg.norm(v))),round(np.degrees(np.linalg.norm(v))*fa[k])));v=v*fa[k]+(v/(np.linalg.norm(v)+1e-9)*np.radians(XC[q][k]*dict(Index=.8,Middle=1.,Ring=1.1,Pinky=1.15)[fn]) if q in XC and fn!='Thumb' else 0);new=new@Ro.from_rotvec(v).as_matrix();W=new@cur.T;d[n]=Wp.T@W;Wp=W;pr=cur
         print('FIN',q,fn,an)
 G,X=fk(d);A=bpy.data.objects[who+'_actor']
 for b in A.pose.bones:
@@ -110,6 +113,25 @@ for s_,q in sd.items():
     V['hand'+s_]=(tuple(c_+np.array([.9*sx,-1.5,.12])),tuple(c_+[0,0,.02]),190,(760,860));V['handf'+s_]=(tuple(c_+np.array([-.25*sx,-1.7,.10])),tuple(c_+[0,0,.02]),190,(760,860))
 for s_,q in sd.items():
     c_=X[ix[q+'HandMiddle1']];sx=1 if q=='Left' else -1;V['hs'+s_]=(tuple(c_+np.array([1.7*sx,-.3,.10])),tuple(c_),190,(760,860));V['ha'+s_]=(tuple(c_+np.array([0,-1.7,.10])),tuple(c_),190,(760,860))
+if 'clasp' in views:       # the same folded hands for the film: finger bends, hand directions and the place of one wrist from the other
+    f1_=lambda n:first(ix[n]);WD=lambda b:ortho(np.array(A.pose.bones[b].matrix)[:3,:3])@ortho(R0[b][:3,:3]).T
+    o_={};nm=[]
+    for q,s_ in(('Left','L'),('Right','R')):
+        H_=WD(f'DEF-hand.{s_}');o_['H'+q]=H_
+        for fn in OPENF:
+            pr=H_
+            for k in(1,2,3):cc_=WD(f1_(f'{q}Hand{fn}{k}'));nm.append((f'{q}Hand{fn}{k}',pr.T@cc_));pr=cc_
+    np.savez('/root/d7/clasp_i3.npz',names=[a for a,_ in nm],rot=np.array([b for _,b in nm]),off=X[ix['RightHand']]-X[ix['LeftHand']],**o_);print('clasp saved',len(nm))
+if who=='i3':        # do the hands touch, or cut into each other or the dress
+    dg_=bpy.context.evaluated_depsgraph_get();bo=O[who+'_body'];ev=bo.evaluated_get(dg_).to_mesh();ve=np.array([v.co for v in ev.vertices]);gn_=[g.name for g in bo.vertex_groups]
+    if len(ve)==len(bo.data.vertices):
+        gs=np.array([gn_[max(v.groups,key=lambda g:g.weight).group] if v.groups else '' for v in bo.data.vertices]);ha_=np.array([any(k in g for k in('hand','palm','f_','thumb')) for g in gs])
+        from mathutils.bvhtree import BVHTree as BT;from mathutils import Vector as Ve
+        po=[tuple(p.vertices) for p in ev.polygons];tr_=BT.FromPolygons([tuple(v) for v in ve],[p for p in po if all(gs[i].endswith('.L') and ha_[i] for i in p)]);de=[]
+        for i in np.where(ha_&np.char.endswith(gs.astype(str),'.R'))[0]:
+            c_o,n_o,_,dd=tr_.find_nearest(Ve(ve[i]),.05)
+            if c_o is not None:de.append((float((Ve(ve[i])-c_o).dot(n_o))*1e3,gs[i]))
+        de.sort();print('TOUCH mm, right hand against left',[(round(a),b) for a,b in de[:1]],'close verts',sum(abs(a)<3 for a,_ in de),'inside',sum(a<-2 for a,_ in de),{b:round(min(a for a,c in de if c==b)) for b in sorted(set(c for _,c in de))})
 for n in views:
-    if n in('save','ang','noshawl'):continue
+    if n in('save','ang','noshawl','clasp'):continue
     p,t,l,r=V[n];g=KF if n.startswith('full') else 1.;p=tuple(q*g for q in p);t=tuple(q*g for q in t);shot(c,p,t,l,(int(r[0]*K),int(r[1]*K)),f'/tmp/p_{who}{TAG}_{n}.png');print(n,'ok',flush=True)

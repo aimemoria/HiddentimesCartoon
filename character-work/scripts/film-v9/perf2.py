@@ -142,11 +142,14 @@ retr=a.spl([(0,(0,0,0)),(LET,(0,0,0)),(LET+8,RT[0]),(LET+20,RT[1]),(NF,RT[1])],1
 pel=gf(P[:,A.i['Spine']],2,axis=0);foldR=pel+fwd(-.080,-.222)+np.array([0,0,.030])+a.n3((.003,.003,.003),16,75);foldL=pel+fwd(.086,-.186)+np.array([0,0,.020])+a.n3((.003,.003,.003),17,78)
 lift_=a.spl([(0,0),(L_['i3']-22,0),(L_['i3']-2,1),(L_['i3']+36,.8),(572,0),(NF,0)],6)[:,None];foldR=foldR+lift_*[0,0,.05];foldL=foldL+lift_*[0,0,.05]
 fo=a.spl([(0,0),(LET+16,0),(LET+48,1),(NF,1)],4);RfR=handrot(A,'Right',fz_(.80,-.04,-.58),fz_(.0,1.,-.12));RfL=handrot(A,'Left',fz_(-.80,-.06,-.58),fz_(.0,1.,-.12))
+CP=np.load('/root/d7/clasp_i3.npz');YW=np.stack([fz_(1.,0,0),fz_(0,1.,0),np.tile([0,0,1.],(NF,1))],2) if fwd(0,1).ndim>1 else np.tile(np.stack([fz_(1.,0,0),fz_(0,1.,0),np.array([0,0,1.])],1),(NF,1,1))     # folded hands taken from the approved still pose
+RfR=YW@CP['HRight'];RfL=YW@CP['HLeft'];foldR=foldL+np.einsum('fij,j->fi',YW,CP['off']*A.k)
+
 tA=(ga+retr)*(1-fo)[:,None]+foldR*fo[:,None];tA+=fwd(0,-1)*(.05*np.sin(np.pi*fo))[:,None];Li,e3=a.arm(Li,ri,'Right',tA,slerp(Ra,RfR,fo),fz_(-.34,.42,-.90),np.ones(NF))
 hs=mug+upv*.045-h_*.0;nl=h_*.55+dh_*.35;nl/=np.linalg.norm(nl,axis=1)[:,None]      # left palm steadies the side of the cup
 nl_=fwd(-.90,.35);dl=fwd(-.35,-.90)+np.array([0,0,.20]);RsL=handrot(A,'Left',dl,nl_);gl=a.grip('Left',RsL,hs-nl_*(MR+.003)/np.linalg.norm(nl_,axis=1)[:,None],HLa*.95,.0,.022)   # left hand curves round the far side of the cup, wrist in line with the forearm
-offL=a.spl([(0,0),(PUT0+2,0),(PUT0+16,1),(NF,1)],2);mid=pel+fwd(.13,-.205)+np.array([0,0,.0]);tl_=gl*(1-offL)[:,None]+mid*offL[:,None];tl_=tl_-nl_/np.linalg.norm(nl_,axis=1)[:,None]*(.075*a.spl([(0,0),(PUT0+1,0),(PUT0+7,1),(PUT0+18,0),(NF,0)],1.3))[:,None];tl_=tl_*(1-fo)[:,None]+foldL*fo[:,None];Li,e4=a.arm(Li,ri,'Left',tl_,slerp(slerp(RsL,RfL,offL*.8),RfL,fo),fz_(.34,.42,-.90),np.ones(NF))
-wrp=a.spl([(0,WRAP+[IA_,0,0,.1]),(LET-2,WRAP+[IA_,0,0,.1]),(LET+8,OPEN+.15),(LET+26,REL),(LET+48,REL+.05),(NF,REL+.05)],1.6);Li=a.fingers(Li,'Right',wrp,a.spl([(0,.75),(LET-2,.75),(LET+8,.12),(LET+48,.25),(NF,.25)],1.5),seed=80)
+offL=a.spl([(0,0),(PUT0+2,0),(PUT0+16,1),(NF,1)],2);mid=pel+fwd(.115,-.185)+np.array([0,0,.0]);tl_=gl*(1-offL)[:,None]+mid*offL[:,None];tl_=tl_-nl_/np.linalg.norm(nl_,axis=1)[:,None]*(.075*a.spl([(0,0),(PUT0+1,0),(PUT0+7,1),(PUT0+18,0),(NF,0)],1.3))[:,None];tl_=tl_*(1-fo)[:,None]+foldL*fo[:,None];Li,e4=a.arm(Li,ri,'Left',tl_,slerp(slerp(RsL,RfL,offL*.8),RfL,fo),fz_(.34,.42,-.90),np.ones(NF))
+wrp=a.spl([(0,WRAP+[IA_,0,0,.1]),(LET-2,WRAP+[IA_,0,0,.1]),(LET+8,OPEN+.20),(LET+26,REL+.16),(LET+48,REL+.10),(NF,REL+.05)],1.6);Li=a.fingers(Li,'Right',wrp,a.spl([(0,.75),(LET-2,.75),(LET+8,.12),(LET+48,.25),(NF,.25)],1.5),seed=80)
 Li=a.fingers(Li,'Left',a.spl([(0,REL+.06),(PUT0,REL+.06),(PUT0+18,REL),(NF,REL+.02)],2),a.spl([(0,-.15),(PUT0,-.15),(PUT0+24,.2),(NF,.2)],3),seed=90)
 if __import__('os').environ.get('FAST'):
     D,P=a.fk(Li,ri);i_=A.i;an=lambda x,y:np.degrees(np.arccos(np.clip((x*y).sum(1)/np.linalg.norm(x,axis=1)/np.linalg.norm(y,axis=1),-1,1)));up_=np.array([[0,0,1.]])
@@ -172,6 +175,8 @@ print('THUMB best',bt[0],bt[3:]);_t,_j=bt[1:3]
 L=thumb.blend(L,_t,_j,gt_)
 _t,_j=thumb.solve(A,Li,ri,'Right',LET-20,MM[LET-20],hc[LET-20],TT,handframe(A,'Right'));Li=thumb.blend(Li,_t,_j,a.spl([(0,1),(LET-2,1),(LET+7,0),(NF,0)],1.2))
 if HG is not None:Li=thumb.blend(Li,list(HG['rot']),list(HG['k']),a.spl([(0,1),(LET-2,1),(LET+8,0),(NF,0)],1.2))
+for q_ in('Left','Right'):
+    m_=[i for i,n in enumerate(CP['names']) if str(n).startswith(q_)];Li=thumb.blend(Li,[CP['rot'][i] for i in m_],[A.i[str(CP['names'][i])] for i in m_],fo)
 P1=np.array([-.30,-.42,-.85]);P2=np.array([-.30,.42,-.85])
 L=clear(W,L,r,'Right',1-w.spl([(0,0),(GR-8,0),(GR-2,1),(REL1,1),(REL1+5,0),(NF,0)],1.),P1*1.) if 1 else L
 L=clear(W,L,r,'Left',np.ones(NF),P2)
