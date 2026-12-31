@@ -30,12 +30,21 @@ python $Q/check_face.py w2_face.npz
 ```
 8. Look at every key pose from the film camera and from the side, then at the moving rough video.
 
+## The standard movement test
+After **every** change to a body, hand or outfit, and for each new character, before any scene work:
+```
+SKILLS=<repo>/.claude/skills python movement_test.py w2 out_will      # in the film folder; i3 = Ina; 2 s
+python movement_test.py w2 out_will --draw 0 1 4                      # grey pictures, front and side, about 4 minutes
+```
+Ten seconds, always the same: stand and breathe, walk, stop, look both ways, reach and close the hand, sit, rest. It prints the check results and every number that changed since the last run. The skirt is not simulated here, so ignore feet poking out of it.
+
 ## Useful numbers (quiet scene, 24 fps)
 Hands under 1.7 m/s, head turn under 200 degrees a second, chest lean sideways under 14 degrees, relaxed elbow under about 30 degrees out, planted foot under 8 mm of drift, face never still longer than 1.5 s.
 
 ## Status of each technique
 | Technique | Status | Evidence |
 |---|---|---|
+| Standard 10-second test after every body change | **Approved** as a rule (owner, Dec 31 2026); tool **Measured**: Will and Ina both pass the number checks | `movement_test.py`, Dec 31; the owner has not judged the moving picture |
 | Feet locked to planted contacts | **Measured**: drift under 0.5 mm | `check_body.py`, Dec 31 |
 | `look()` with a limited neck range from the chest | **Measured**: head follows the back | v7 against v8 |
 | `life.py` constant face life | **Measured**: longest still stretch Will 94 to 6 frames, Ina 144 to 30 | Dec 30 |

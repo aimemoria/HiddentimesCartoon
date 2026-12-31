@@ -26,16 +26,5 @@ A passing check never makes something Approved. Silence is not approval.
 
 Keep each skill under 150 lines. Move long detail to a `references/` file inside the skill. One rule lives in one place; link to it from the others.
 
-## Proposed, waiting for the owner's decision (December 31, 2026)
-All free, all **Untested** as rules. Move each into its skill only after a yes; delete it after a no.
-
-| Proposal | Skill |
-|---|---|
-| Approve a grey draft before colour, hair and cloth | rendering |
-| A standard 10-second movement test after every body change | movement |
-| One tested grip per object | hands |
-| A required shot plan form: size, angle, lens, action, line, seconds, feeling | cinematography |
-| A top-down map of each scene | cinematography |
-| Pictures of the empty room from several angles | cinematography |
-| An 18-point fault list, with checks for blink rhythm, frozen listeners and the wrong mouth moving | quality control |
-| One numbered original for each approved asset | characters |
+## Approved as a rule, result not judged
+The owner can approve a way of working before seeing what it makes. Write "**Approved** as a rule" with the date, and give the tool its own word (Measured, Untested). The eight techniques from the 104-slide playbook have this state since December 31, 2026. Nothing is waiting for a decision now.

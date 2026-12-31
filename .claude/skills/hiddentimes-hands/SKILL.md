@@ -29,9 +29,22 @@ python pipeline/film/close.py ...  # close-up picture of the grip
 ```
 7. Look at close-ups from two sides, in film light. Ask: how many fingers, where is the thumb, which way does the palm face?
 
+## The grip library
+One saved, tested grip for each handled object, in `grips.json`. Use it before posing a new one. A new hold is measured and stored; one that cuts into the object is refused.
+```
+G=.claude/skills/hiddentimes-hands/scripts/grip.py
+python $G list
+python $G check mug will-round-body w2h_rig.npz w2_perf.npz props.npz --scale 0.93197 --frames 382-465
+python $G fit   mug will-round-body i3f_rig.npz --scale 0.88496      # does it fit another hand?
+python $G save  OBJECT NAME RIG PERF PROPS --scale K --frames A-B --radius R --height H [--handle x,bottom,top,thickness]
+```
+In a scene script `grip.place()` gives hand rotation, wrist place and fingers. Still look at a close-up from two sides.
+
 ## Status of each technique
 | Technique | Status | Evidence |
 |---|---|---|
+| One saved grip per object (`grip.py`) | **Approved** as a rule (owner, Dec 31 2026); tool **Measured**: Will's hold round the mug slips 0.3 mm; the same grip fits Ina's hand with pads 3 to 5 mm deeper, so close her fingers again with `wrap.py` | Dec 31 |
+| Ina's hold on the mug handle | **Not working yet** in the data saved Dec 30: a finger runs 6 mm into the handle; the library refuses it | `grip.py`, Dec 31 |
 | Finger closure on the surface (`wrap.py`) | **Measured**: gap 0.1 mm | v8, Dec 30 |
 | Wrist limits (`check_body.py`) | **Measured**: 0 bad frames in v8; finds 76 and 143 in the rejected v7 | Dec 31 |
 | Flipped-hand check | **Measured**: finds hands turned on purpose, clears v8 | Dec 31 |

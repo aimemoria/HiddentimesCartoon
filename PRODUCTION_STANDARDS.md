@@ -57,7 +57,16 @@ Permanent rules from the owner for every character, scene and film. Read them be
 4. Keep all earlier work. Save important rules and work in this repository.
 5. This repository is public. Never add reference pictures, voice recordings, keys, personal details or files whose licence forbids sharing.
 
+## Before animating or drawing (approved by the owner, December 31, 2026)
+- The empty room is approved from several angles, and the scene has a map from above.
+- Every shot has a complete plan: size, angle, lens, action, line, seconds, what the person feels and hides.
+- Any changed body, hand or outfit has passed the standard 10-second movement test.
+- Handled objects use a saved, tested grip.
+- Work starts from the numbered originals, never from edited copies.
+- A grey draft is right before colour, hair and cloth are drawn.
+
 ## Checklist before showing anything
+- [ ] Is every shot clean on the 18-point fault list (`.claude/skills/hiddentimes-quality-control/FAULT_LIST.md`)?
 - [ ] Does the whole body move together, with no locked head, back or arm?
 - [ ] Are the fingers relaxed, the wrists the right way round and the grips real?
 - [ ] Is every face alive in every shot, including the silent ones?

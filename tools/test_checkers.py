@@ -4,8 +4,8 @@ import sys,json,math,subprocess,tempfile
 from pathlib import Path
 import numpy as np
 R=Path(__file__).resolve().parents[1];K=R/'.claude/skills'
-for k in('quality-control','hands','cinematography','sound','scriptwriting'):sys.path.insert(0,str(K/f'hiddentimes-{k}'/'scripts'))
-import check_body as B,check_face as F,check_objects as O,check_video as V,check_cuts as C,check_sound as S,check_fingers as H,script_stats as T
+for k in('quality-control','hands','cinematography','sound','scriptwriting','characters'):sys.path.insert(0,str(K/f'hiddentimes-{k}'/'scripts'))
+import check_body as B,check_face as F,check_objects as O,check_video as V,check_cuts as C,check_sound as S,check_fingers as H,script_stats as T,check_dialogue as DL,grip as G,shot_plan as SP,scene_map as SM,approved as AP
 from scipy.spatial.transform import Rotation as Ro
 n=0;fail=0
 def t(name,ok):
@@ -49,4 +49,12 @@ z=T.read('## 1. A\n*He stops. He looks.*\n**WILL (quiet):** There is always tea.
 with tempfile.TemporaryDirectory() as d:
     mk=lambda o,vf:subprocess.run(['ffmpeg','-y','-v','error','-f','lavfi','-i','testsrc2=s=320x180:r=24:d=4','-vf',vf,'-pix_fmt','yuv420p',f'{d}/{o}.mp4'],check=True);mk('good','null');mk('black',"drawbox=enable='between(n,40,55)':color=black:t=fill");mk('hold',"tpad=stop_mode=clone:stop_duration=2");mk('flash',"drawbox=enable='eq(n,48)':color=white:t=fill")
     fl=lambda o:[m for l,m in V.check(f'{d}/{o}.mp4')[0] if l=='FAULT'];t('video: good clip passes',not fl('good'));t('video: black found',any('black' in m for m in fl('black')));t('video: frozen picture found',any('still' in m for m in fl('hold')));t('video: flash found',any('flash' in m for m in fl('flash')))
+q=np.array([(np.isin(g,s)|np.isin(g-1,s))*1. for s in([20,58,81,140,163,215],[20,58,96,134,172,210])]);w1,w2=np.vstack([q[:1],v[1:]]),np.vstack([q[1:],v[1:]]);t('face: uneven blinks pass',not F.check(nm,w1)[0]);t('face: clockwork blinks found',any('clock' in x[1] for x in F.check(nm,w2)[0]))
+dn=['jawOpen','browUp','cheek','smile'];e=np.abs(np.sin(np.arange(40)/3.));al=np.array([.2+.1*np.sin(g/(3+i)) for i in range(4)]);al[0]=0;sp=al.copy();sp[0,100:140]=e*.6;hd=al*0+.2;hd[0]=0;sc_=dict(lines=dict(a1=100));lp=dict(a1=dict(env=e));wh=dict(a='ann',b='bob')
+z_=lambda x,y:DL.check(sc_,lp,dict(ann=(dn,x),bob=(dn,y)),wh)[0];t('talk: right mouth, living listener pass',not z_(sp,al));t('talk: wrong mouth found',any("mouth is talking" in x[1] for x in z_(al,sp)));t('talk: frozen listener found',any('frozen' in x[1] for x in z_(sp,hd)))
+FR=20;rot=np.tile(np.eye(3),(FR,1,1));wr=np.tile([.06,0,.05],(FR,1));Lf=np.tile(np.eye(3),(FR,15,1,1));shp=dict(radius=.04,height=.09,handle=[.08,.03,.07,.006]);pt=np.tile([0,.052,.05],(FR,20,1));t('grip: fingers on the wall pass',not G.judge(rot,wr,Lf,pt,shp)[0]);t('grip: finger in the cup found',any('goes into' in x[1] for x in G.judge(rot,wr,Lf,pt*[1,.7,1],shp)[0]));t('grip: finger in the handle found',any('goes into' in x[1] for x in G.judge(rot,wr,Lf,np.tile([.08,.002,.05],(FR,20,1)),shp)[0]));t('grip: sliding hand found',any('slides' in x[1] for x in G.judge(rot,wr+np.linspace(0,.03,FR)[:,None]*[0,0,1],Lf,pt,shp)[0]))
+full=dict(name='a',size='close',angle='eye level',lens=35,camera='still',seconds=2.,who='Ann',action='looks up',line='You came back.',feels='relief',hides='fear',new='she knew');t('plan: complete shot passes',not SP.check([full],[s0[0]]));t('plan: empty field found',any('feels' in x[1] for x in SP.check([dict(full,feels='')])));t('plan: line too long found',any('cannot be spoken' in x[1] for x in SP.check([dict(full,line='one two three four five six seven eight nine')])));t('plan: disagreement with the film found',any('film has' in x[1] for x in SP.check([dict(full,seconds=4)],[s0[0]])))
+pe=dict(Ann=(np.tile([0,0,1.],(120,1)),None));fl=('floor',-3,-3,0,3,3,0);t('map: camera on a person passes',not SM.check(s0,pe,fl,[('table',-.5,-.5,0,.5,.5,.7)])[0]);t('map: camera in a cupboard found',any('inside cupboard' in x[1] for x in SM.check(s0,pe,fl,[('cupboard',1.8,-.3,0,2.2,.3,2)])[0]));t('map: camera that misses everybody found',any('no face' in x[1] for x in SM.check([('a',0,120,(2,0,1.5),(2,0,1.5),(3,0,1),(3,0,1),35)],pe,fl)[0]))
+with tempfile.TemporaryDirectory() as d:
+    p_=Path(d)/'a.txt';p_.write_text('one');L_={};AP.add(L_,'a',d,['a.txt'],'approved','2026-12-31','yes');t('originals: untouched file passes',not AP.check(L_,d)[0]);p_.write_text('two');t('originals: changed file found',bool(AP.check(L_,d)[0]));AP.add(L_,'a',d,['a.txt'],'current','2027-01-01','');t('originals: new version keeps the old entry',[x['version'] for x in L_['a']]==[1,2])
 print(f'{n-fail} of {n} passed');sys.exit(bool(fail))
