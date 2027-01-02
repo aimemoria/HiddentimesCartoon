@@ -2,7 +2,7 @@
 from act import *
 import json
 SCR=json.load(open('/root/d7/score.json'));LN=SCR['lines'];NF=SCR['NF'];fr=np.arange(NF)
-VIS={'AA':dict(o=.62),'AO':dict(o=.50,pr=.35),'AH':dict(o=.46),'AE':dict(o=.52,r=.15),'AW':dict(o=.58,pr=.30),'EH':dict(o=.36,r=.15),'EY':dict(o=.32,r=.35),'IH':dict(o=.26,r=.2),'IY':dict(o=.18,r=.42),'OW':dict(o=.34,pr=.6),'UH':dict(o=.24,pr=.5),'UW':dict(o=.16,pu=.7),'M':dict(c=.8),'B':dict(c=.8),'P':dict(c=.8),'F':dict(o=.08,e=.5),'V':dict(o=.08,e=.5),'W':dict(o=.10,pu=.85),'R':dict(o=.16,pr=.42),'L':dict(o=.26),'TH':dict(o=.20),'DH':dict(o=.18),'T':dict(o=.13,r=.1),'D':dict(o=.13,r=.1),'N':dict(o=.13,r=.08),'S':dict(o=.08,r=.25),'Z':dict(o=.08,r=.22),'JH':dict(o=.12,pr=.45),'SH':dict(o=.1,pr=.5),'G':dict(o=.22),'K':dict(o=.22),'NG':dict(o=.2),'HH':dict(o=.26),'Y':dict(o=.14,r=.3),'SIL':{}}
+VIS={'AA':dict(o=.62),'AO':dict(o=.50,pr=.35),'AH':dict(o=.46),'AE':dict(o=.52,r=.15),'AW':dict(o=.58,pr=.30),'EH':dict(o=.36,r=.15),'EY':dict(o=.32,r=.35),'IH':dict(o=.26,r=.2),'IY':dict(o=.18,r=.42),'OW':dict(o=.34,pr=.6),'UH':dict(o=.24,pr=.5),'UW':dict(o=.16,pu=.7),'M':dict(c=.8),'B':dict(c=.8),'P':dict(c=.8),'F':dict(o=.08,e=.5),'V':dict(o=.08,e=.5),'W':dict(o=.10,pu=.85),'R':dict(o=.16,pr=.42),'L':dict(o=.26),'TH':dict(o=.20),'DH':dict(o=.18),'T':dict(o=.13,r=.1),'D':dict(o=.13,r=.1),'N':dict(o=.13,r=.08),'S':dict(o=.08,r=.25),'Z':dict(o=.08,r=.22),'JH':dict(o=.12,pr=.45),'SH':dict(o=.1,pr=.5),'G':dict(o=.22),'K':dict(o=.22),'NG':dict(o=.2),'HH':dict(o=.26),'Y':dict(o=.14,r=.3),'AY':dict(o=.54,r=.14),'ER':dict(o=.20,pr=.42),'OY':dict(o=.42,pr=.45),'CH':dict(o=.12,pr=.48),'ZH':dict(o=.1,pr=.48),'SIL':{}}
 KEY=dict(o=[('jawOpen',.62),('mouthLowerDown',.45),('mouthUpperUp',.25)],pr=[('mouthFunnel',.9)],pu=[('mouthPucker',.95)],r=[('mouthStretch',.55),('mouthUpperUp',.2)],c=[('mouthClose',.0),('mouthPress',.8),('mouthRollLower',.35)],e=[('mouthRollLower',.7),('mouthUpperUp',.4)])
 def lips(C,lines,gain=1.):
     J=json.load(open('/root/d7/lips.json'));sub=np.arange(NF*4)/4.
@@ -57,7 +57,7 @@ def curves(who):
         add('mouthSmile',[(0,.12),(120,.10),(184,.42),(240,.46),(258,.20),(290,.15),(320,.36),(360,.30),(410,.12),(466,.18),(486,.42),(530,.30),(548,.40),(574,.70),(620,.74),(NF,.72)])
         add('cheekSquint',[(0,0),(180,.1),(240,.2),(262,0),(330,.12),(420,0),(556,.05),(576,.55),(600,.25),(NF,.12)]);add('mouthDimple',[(0,0),(556,0),(580,.5),(NF,.5)])
         add('jawOpen',[(0,.01),(170,.02),(250,.02),(418,.02),(436,.10),(462,.07),(500,.06),(530,.02),(NF,.02)]);add('mouthPress',[(0,.05),(130,.25),(176,.20),(190,0),(NF,0)])
-        add('mouthUpperUp',[(0,0),(558,0),(580,.30),(NF,.32)])
+        add('mouthUpperUp',[(0,0),(558,0),(580,.03),(NF,.03)])
         lips(C,('i2','i3'),1.05);b=blinks([31,70,109,150,193,236,257,301,327,366,407,455,505,548]);asym=.90
         for n,s in(('browInnerUp',11),('mouthSmile',13)):C[n]=C.get(n,0)+tw(.07,s)*(fr<560)
     import life

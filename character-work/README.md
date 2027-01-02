@@ -1,5 +1,5 @@
-# Will and Ina: characters and tea scene
-Updated December 31, 2026. **Work in progress, not approved as final.** Rules: [PRODUCTION_STANDARDS.md](../PRODUCTION_STANDARDS.md). Licences: [CREDITS.md](CREDITS.md).
+# Will and Ina: characters, tea scene and the first Short
+Updated January 2, 2027. **Work in progress, not approved as final.** Rules: [PRODUCTION_STANDARDS.md](../PRODUCTION_STANDARDS.md). Licences: [CREDITS.md](CREDITS.md).
 
 ## Open the characters
 1. Download this branch and run `python3 restore_files.py` in this folder.
@@ -20,12 +20,20 @@ GitHub refuses files over 100 MB, so these files are stored in `file-parts/`. Th
 ## Tea scene (work in progress)
 A 29.5-second scene: 708 frames in 12 shots.
 - `scripts/film-v9/` and `data/film-v9/`: **the newest version, not approved yet.** Upright walk, skirt over the hips, detailed hands (`hands2.py`), and checks for wrists, cup contact, leaning and spread fingers (`wristcheck.py`, `cupcheck.py`, `lean.py`, `splay.py`).
-- `scripts/film-v8-wip/` and `data/film-v8-wip/`: the step before, kept for the lip files (`lips.json`, `mouth.npz`, `voice.py`) and `original-faces/`. Version 9 no longer needs its other scripts.
+- `scripts/film-v8-wip/` and `data/film-v8-wip/`: the step before, kept for `mouth.npz` and `original-faces/`.
 - The first draft was rejected for stiff movement. Its files are in the history, commit `e61bea6`.
 - Order: `TAG=h prep.py w2`, copy `w2h_actor.blend` to `w2h_actor_v1.blend`, `cuffit.py w2h`, `TAG=f prep.py i3`, `perf2.py`, `wristcheck.py`, `lean.py`, `splay.py`, `faces.py`, `skirt.py` (cloth, about 25 minutes), `film.py`, `cupcheck.py`, `qc.py`, `mix.py` (sound), `render.py` (can be resumed).
 
+## The vertical Short (finished, waiting for the owner's verdict)
+The code behind a 1:56 upright film, 1080x1920. Its video, dialogue, voices and sounds are not here.
+- `scripts/short/`: `cuts.py` (every camera), `order.py`, `vrender.py` (upright renderer that can be resumed, with the mouth, teeth and hair-light fixes), `join_full.py` (joining and subtitles), `mix_full.py` (sound), `jumps.py` (finds sudden jumps in light or movement), `pack.py` (saves finished shots), `all.sh` (draws everything).
+- `scripts/film-s1/`: the first scene, at the cottage door. `scripts/short-s2/`: the supper. `scripts/short-r/`: the shore. `scripts/short-s3/`: the ending.
+- Reusable: `gait.py` (walking with planted feet), `penhold.py`, `ringhold.py` and `thumbwrap.py` (grips), `outside.py` (the cottage from outside), `pryce.py` (a third character).
+- These folders hold full copies of the shared scripts. Where copies differ, use the one in the folder of the scene you are building.
+
 ## Known gaps
-- The new movement still has to be seen in a video and approved.
+- The newest movement is not approved yet.
+- Short: the third character's gums and smooth skin still need work.
 - Ina's fingers press up to 5 mm into the cup handle.
 - Mouth corners were too dark when open, and thin lines showed around shocked eyes. Not checked again in this version.
 
@@ -41,7 +49,7 @@ The scripts use fixed folders on the build machine:
 | `/root/bl/set.blend` | the kitchen, not included |
 | `/root/dl2/CharMorph-db/characters/reom` | the Reom base from CharMorph, not included |
 
-`voice.py` and `mix.py` also need the voices and sounds, which are not included.
+Sound and lip movement also need the voices, sounds, `voice.py` and `lips.json`, which are not included. In `mix_full.py` and `mix_short.py`, `[line]` stands for a spoken line.
 
 ## Left out on purpose
-Reference pictures, voices, sounds, the draft videos (they contain the voices) and the rejected face versions. The assembled scene (322 MB) and the calculated skirt movement (285 MB) are too large; `film.py` and `skirt.py` make them again.
+Reference pictures, voices, sounds, dialogue and subtitles, all videos (they contain the voices) and the rejected face versions. The assembled scene (322 MB) and the calculated skirt movement (285 MB) are too large; `film.py` and `skirt.py` make them again.

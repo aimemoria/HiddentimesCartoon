@@ -17,7 +17,7 @@ SHOTS=[
 ('ina_good',462,500,(-.30,.02,1.38),(-.33,-.02,1.40),(-.70,-1.0,1.47),(-.70,-1.0,1.475),19,9,(-.72,-.98,1.5)),
 ('will_just',500,556,(-.18,-.59,1.30),(-.22,-.57,1.30),(-.91,-.08,1.215),(-.91,-.08,1.215),25,9,(-.86,-.10,1.22)),
 ('ina_smile',556,606,(-.33,.00,1.42),(-.38,-.10,1.44),(-.69,-1.0,1.49),(-.69,-1.0,1.495),18,8,(-.70,-.98,1.5)),
-('salt',606,NF,(.95,-.80,1.16),(.80,-.72,1.13),(-.45,-.17,.985),(-.45,-.18,.975),34,4,(-.88,-.1,1.15)),
+('salt',606,NF,(1.27,-.72,1.23),(1.12,-.68,1.20),(-.73,-.46,1.10),(-.73,-.46,1.125),38,5,(-.88,-.1,1.15)),
 ]
 def shot_at(f):return next(i for i,s in enumerate(SHOTS) if s[1]<=f<s[2]) if f<NF else len(SHOTS)-1
 TRK={}
@@ -124,6 +124,12 @@ def assemble():
     bpy.ops.mesh.primitive_cylinder_add(radius=.0345,depth=.002,location=(0,0,.066),vertices=48);t=bpy.context.object;t.name='tea';t.parent=e;tm=bpy.data.materials.new('tea');tm.use_nodes=True;q=tm.node_tree.nodes['Principled BSDF'];q.inputs['Base Color'].default_value=(.10,.032,.008,1);q.inputs['Roughness'].default_value=.06;t.data.materials.append(tm)
     e.rotation_mode='QUATERNION';qs=Ro.from_matrix(pr['MM']).as_quat()[:,[3,0,1,2]];s=np.sign((qs[1:]*qs[:-1]).sum(1));qs[1:]*=np.cumprod(s)[:,None]
     for i in range(3):fcu(e,'location',i,pr['mug'][:,i])
+    # soft flesh: whatever of a hand would still sink into the cup's handle is pressed flat against it (reusable for any prop)
+    for who_,sd_ in(('i3','R'),):
+        B_=ob[who_+'_body'];gi={g.index for g in B_.vertex_groups if g.name.endswith('.'+sd_) and('f_' in g.name or 'thumb' in g.name or 'palm' in g.name)}
+        v_=B_.vertex_groups.new(name='soft_'+sd_);v_.add([v.index for v in B_.data.vertices if any(g.group in gi and g.weight>.3 for g in v.groups)],1.,'REPLACE')
+        m_=B_.modifiers.new('soft','SHRINKWRAP');m_.target=ob['handle.001'];m_.wrap_method='NEAREST_SURFACEPOINT';m_.wrap_mode='OUTSIDE';m_.offset=.0002;m_.vertex_group=v_.name
+        k_=next(i for i,m in enumerate(B_.modifiers) if m.type=='ARMATURE');B_.modifiers.move(len(B_.modifiers)-1,k_+1)
     for i in range(4):fcu(e,'rotation_quaternion',i,qs[:,i])
     ob['chair_will'].location.x+=float(pr['chair']);ob['hinge'].rotation_euler.z=0
     p=ob['pen'];p.rotation_mode='QUATERNION';z=Vector((-.45,-.89,.028)).normalized();x=Vector((.35,.94,0));x=(x-z*x.dot(z)).normalized();y=z.cross(x);p.rotation_quaternion=Matrix((x,y,z)).transposed().to_quaternion();p.location=(-.215,-.03,.7945)

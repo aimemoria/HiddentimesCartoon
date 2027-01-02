@@ -7,7 +7,7 @@ CW_,CA_,BB_,IW_,IA_=eval(__import__('os').environ.get('GR','(.024,.032,-.010,.28
 NF=708;fr=np.arange(NF);tt=fr/24.;W=rig('w2');A=rig('i3');w=Act(W,NF,0);a=Act(A,NF,300)
 def rsm(A_,sg):
     F,B=A_.shape[:2];U,_,V=np.linalg.svd(gf(A_.reshape(F,-1),sg,axis=0,mode='nearest').reshape(-1,3,3));return (U@V).reshape(A_.shape)
-GR,LIFT,LIP0,LIP1,DOWN,REL1=368,378,414,440,470,476     # Will: grips, lifts, drinks, sets down, lets go
+GR,LIFT,LIP0,LIP1,DOWN,REL1=368,378,414,440,482,488     # Will: grips, lifts, drinks, sets down, lets go
 PUT0,PUT,LET=140,172,180                                 # Ina: reaches, cup touches the table, fingers open
 L_=dict(i2=264,w4=302,i3=468,w5=516,w7=606)              # spoken lines
 CH=-.005                                                  # Will's chair stands a little back from the table, and stays there
@@ -22,7 +22,7 @@ UPR=.13;L=w.pitch(L,'Spine',np.full(NF,-UPR*.45)*ss((fr-14)/30.));L=w.pitch(L,'S
 D,P=W.fk(L,r);f0={}
 for q in('Left','Right'):b=W.i[q+'ToeBase'];f0[q]=P[:,b].copy()
 LN=float(os.environ.get('LN','.20'))   # how far he leans in to reach the cup
-lean=w.spl([(0,0),(34,.0),(60,.02),(92,.09),(116,.07),(200,.08),(GR-26,.08),(GR-4,LN),(LIFT,LN-.02),(LIP0-8,.04),(LIP0+8,-.02),(LIP1,-.03),(DOWN-14,.10),(DOWN,LN),(REL1+4,LN-.02),(REL1+34,.08),(L_['w5'],.05),(620,.07),(NF,.10)],4)
+lean=w.spl([(0,0),(34,.0),(60,.02),(92,.09),(116,.07),(200,.08),(GR-26,.08),(GR-4,LN),(LIFT,LN-.02),(LIP0-8,.04),(LIP0+8,-.02),(LIP1,-.03),(DOWN-14,.10),(DOWN,LN),(REL1+4,LN-.02),(REL1+22,.08),(L_['w5']+6,.05),(620,.07),(NF,.10)],4)
 L=add(W,L,'Hips',w.ax(L,'Hips')*(lean*.62)[:,None])     # leans from the hips, the way people do; the feet stay where they are
 yawf=lambda q,f:float(np.arctan2(*((D[f,W.i[q+'Foot']]@np.array([0,-1.,0]))[:2]*[1,-1])))
 C=dict(Left=[(0,NF-1,(-.44,.155),np.radians(99))],Right=[(0,NF-1,(-.475,-.215),np.radians(80))])
@@ -80,7 +80,7 @@ def blendtgt(act,ks,d=3):   # targets may be arrays that move
     return y
 side=np.array([.35,.5,.76]);floor_=np.array([.2,-.7,.0]);salt=np.array([.15,-.38,.80]);fire=np.array([-1.9,.9,.3])
 eyeW=blendtgt(w,[(0,(-.5,.3,.45)),(24,(-.2,-.1,.75)),(52,ina_e),(118,ina_e-[0,0,.35]),(138,mug+[0,0,.05]),(188,ihand),(212,ihand+[-.10,-.08,.06]),(238,ina_e),(286,(-.2,.15,.8)),(296,ina_e),(326,cup),(388,mug+[0,0,.06]),(402,ina_e),(424,(.2,-.6,1.0)),(446,(.3,.1,.78)),(458,cup),(474,ina_e),(510,(-.3,-.3,.8)),(518,ina_e),(556,ina_e+[0,0,-.02]),(596,cup),(626,salt),(NF,salt)])
-headW=blendtgt(w,[(0,(-.45,.4,.7)),(20,(.0,-.2,.9)),(50,ina_e-[0,0,.10]),(128,mug+[0,0,.22]),(192,ihand+[0,0,.12]),(234,ina_e-[0,0,.05]),(288,ina_e-[.0,-.10,.30]),(322,cup+[0,0,.16]),(380,(.30,-.36,1.02)),(452,cup+[0,0,.30]),(478,ina_e-[0,0,.10]),(590,cup+[0,0,.25]),(624,salt+[0,0,.22]),(NF,salt+[0,0,.22])],16)
+headW=blendtgt(w,[(0,(-.05,-.55,1.34)),(34,ina_e-[0,0,.10]),(128,mug+[0,0,.22]),(192,ihand+[0,0,.12]),(234,ina_e-[0,0,.05]),(288,ina_e-[.0,-.10,.30]),(322,cup+[0,0,.16]),(380,(.30,-.36,1.02)),(452,cup+[0,0,.30]),(478,ina_e-[0,0,.10]),(590,cup+[0,0,.25]),(624,salt+[0,0,.22]),(NF,salt+[0,0,.22])],16)
 L=w.look(L,r,gf(headW,3,axis=0),np.full(NF,.92),torso=w.spl([(0,.28),(GR-26,.28),(GR-6,.12),(DOWN+4,.12),(DOWN+30,.28),(NF,.28)],4),maxyaw=1.75)
 ln=json.load(open('lips.json')) if __import__('os').path.exists('lips.json') else {}
 def nod(k,am):
@@ -95,7 +95,7 @@ MR,MH=.040,.088                                    # cup radius and height
 th=drink*.52;tl=gf(th,1)                           # tips toward his mouth
 up=np.stack([0*tt,0*tt,np.cos(tl)],1)-hh*np.sin(tl)[:,None]   # cup axis leans back to him
 rim=lip+hh*.006-np.array([0,0,.004]);out_=np.cross(np.cross(up,hh),up);out_/=np.linalg.norm(out_,axis=1)[:,None];base=rim+out_*MR-up*MH
-g=w.spl([(0,0),(LIFT,0),(LIFT+14,.18),(LIP0-10,.90),(LIP0-1,1),(LIP1,1),(LIP1+8,.90),(DOWN-12,.10),(DOWN,0),(NF,0)],1.8);g[:LIFT-1]=0;g[DOWN+2:]=0
+g=w.spl([(0,0),(LIFT,0),(LIFT+14,.18),(LIP0-10,.90),(LIP0-1,1),(LIP1,1),(LIP1+10,.90),(DOWN-10,.10),(DOWN,0),(NF,0)],1.8);g[:LIFT-1]=0;g[DOWN+2:]=0
 mug=np.where((fr>=PUT)[:,None],MUG*(1-g)[:,None]+base*g[:,None]+np.stack([0*g,0*g,.03*np.sin(np.pi*g)],1),mug)
 hang=np.arctan2(hh[:,1],hh[:,0])+np.radians(90);hang=aR+((hang-aR+np.pi)%(2*np.pi)-np.pi);ma=np.where(fr>=PUT,aR+(gf(hang,3)-aR)*g,ma);upv=np.array([0,0,1.])*(1-g)[:,None]+up*g[:,None];upv/=np.linalg.norm(upv,axis=1)[:,None]
 upv[:PUT]+=(a.n3((.02,.02,0),8,66))[:PUT]*(1-u[:PUT,None]);upv/=np.linalg.norm(upv,axis=1)[:,None]
@@ -119,7 +119,7 @@ fr_=dict(R=1-wR,L=1-wL);L,vR=w.drag(L,r,'Right',fr_['R']);L,vL=w.drag(L,r,'Left'
 tense=w.spl([(0,0),(212,0),(224,.11),(262,.06),(330,.0),(600,.0),(640,.13),(NF,.15)],4)[:,None]
 cR=w.spl([(0,LIMP),(80,REL),(110,FLAT+.04),(GR-34,FLAT+.04),(GR-16,OPEN+.12),(GR-6,OPEN+.25),(GR+1,WRAP+[IW_,0,0,.1]),(REL1-1,WRAP+[IW_,0,0,.1]),(REL1+7,OPEN+.12),(REL1+34,FLAT+.05),(NF,FLAT+.06)],1.8)+tense*(onT>.9)[:,None]
 tr_=w.spl([(0,.2),(110,-.1),(GR-10,-.25),(GR+2,.75),(REL1-1,.75),(REL1+8,-.15),(REL1+36,.0),(NF,.05)],1.6);L=w.fingers(L,'Right',cR,tr_,seed=50)
-cL=w.spl([(0,LIMP),(70,REL),(98,FLAT+.03),(NF,FLAT+.05)],2)+tense*.8;L=w.fingers(L,'Left',cL,w.spl([(0,.2),(98,-.1),(NF,-.05)],2),seed=60)
+cL=w.spl([(0,LIMP),(70,REL),(98,FLAT+[.07,.09,.11,.13]),(NF,FLAT+[.08,.10,.12,.14])],2)+tense*.45;L=w.fingers(L,'Left',cL,w.spl([(0,.2),(98,.30),(NF,.34)],2),seed=60,thumbin=w.spl([(0,.1),(98,.7),(NF,.7)],2))
 # --- Ina's eyes and head
 will_e=eyeP(w,L,r)
 eyeA=blendtgt(a,[(0,mug+[0,0,.05]),(34,(-.4,-.6,.8)),(56,will_e),(84,mug+[0,0,.08]),(104,cup),(LET+11,will_e),(258,will_e),(330,cup),(352,will_e),(404,mug+[0,0,.06]),(424,will_e),(NF,will_e)])
@@ -149,7 +149,7 @@ tA=(ga+retr)*(1-fo)[:,None]+foldR*fo[:,None];tA+=fwd(0,-1)*(.05*np.sin(np.pi*fo)
 hs=mug+upv*.045-h_*.0;nl=h_*.55+dh_*.35;nl/=np.linalg.norm(nl,axis=1)[:,None]      # left palm steadies the side of the cup
 nl_=fwd(-.90,.35);dl=fwd(-.35,-.90)+np.array([0,0,.20]);RsL=handrot(A,'Left',dl,nl_);gl=a.grip('Left',RsL,hs-nl_*(MR+.003)/np.linalg.norm(nl_,axis=1)[:,None],HLa*.95,.0,.022)   # left hand curves round the far side of the cup, wrist in line with the forearm
 offL=a.spl([(0,0),(PUT0+2,0),(PUT0+16,1),(NF,1)],2);mid=pel+fwd(.115,-.185)+np.array([0,0,.0]);tl_=gl*(1-offL)[:,None]+mid*offL[:,None];tl_=tl_-nl_/np.linalg.norm(nl_,axis=1)[:,None]*(.075*a.spl([(0,0),(PUT0+1,0),(PUT0+7,1),(PUT0+18,0),(NF,0)],1.3))[:,None];tl_=tl_*(1-fo)[:,None]+foldL*fo[:,None];Li,e4=a.arm(Li,ri,'Left',tl_,slerp(slerp(RsL,RfL,offL*.8),RfL,fo),fz_(.34,.42,-.90),np.ones(NF))
-wrp=a.spl([(0,WRAP+[IA_,0,0,.1]),(LET-2,WRAP+[IA_,0,0,.1]),(LET+8,OPEN+.20),(LET+26,REL+.16),(LET+48,REL+.10),(NF,REL+.05)],1.6);Li=a.fingers(Li,'Right',wrp,a.spl([(0,.75),(LET-2,.75),(LET+8,.12),(LET+48,.25),(NF,.25)],1.5),seed=80)
+wrp=a.spl([(0,WRAP+[IA_,0,0,.1]),(LET-2,WRAP+[IA_,0,0,.1]),(LET+7,OPEN+.36),(LET+20,REL+.26),(LET+48,REL+.12),(NF,REL+.05)],1.6);Li=a.fingers(Li,'Right',wrp,a.spl([(0,.75),(LET-2,.75),(LET+6,.42),(LET+18,.62),(LET+48,.45),(NF,.30)],1.5),seed=80,thumbin=a.spl([(0,0),(LET-2,0),(LET+7,.75),(LET+30,.6),(LET+48,.3),(NF,.3)],1.5))
 Li=a.fingers(Li,'Left',a.spl([(0,REL+.06),(PUT0,REL+.06),(PUT0+18,REL),(NF,REL+.02)],2),a.spl([(0,-.15),(PUT0,-.15),(PUT0+24,.2),(NF,.2)],3),seed=90)
 if __import__('os').environ.get('FAST'):
     D,P=a.fk(Li,ri);i_=A.i;an=lambda x,y:np.degrees(np.arccos(np.clip((x*y).sum(1)/np.linalg.norm(x,axis=1)/np.linalg.norm(y,axis=1),-1,1)));up_=np.array([[0,0,1.]])

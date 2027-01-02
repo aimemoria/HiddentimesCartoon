@@ -35,7 +35,7 @@ def figure(P,kind='top'):
     r=np.maximum(np.hypot(x,y-CY),1e-6);sy=(y-CY)/r;cx=x/r
     w=G(1.165,.070)*g;P[:,0]=x*(1-.13*w);P[:,1]=CY+(y-CY)*(1-.09*w)
     h=np.where(z>.965,G(.965,.115),G(.965,.36))*g*sm((r-.05)/.06)                              # a round curve from waist to hip, then the skirt falls
-    P[:,0]+=.030*h*np.sign(x)*np.abs(cx)**1.4;P[:,1]+=.044*h*np.clip(sy,0,1)**1.4
+    P[:,0]+=.027*h*np.sign(x)*np.abs(cx)**1.4;P[:,1]+=.029*h*np.clip(sy,0,1)**1.4
     f=np.clip(-sy,0,1);P[:,1]+=.012*G(1.055,.07)*f*g
     if not lo:
         b=np.exp(-((np.abs(x)-.068)/.056)**2)*np.where(z>1.325,G(1.325,.080),G(1.325,.055))*sm((-(y-CY)-.02)/.05);P[:,1]-=.044*b;P[:,0]+=np.sign(x)*.005*b
