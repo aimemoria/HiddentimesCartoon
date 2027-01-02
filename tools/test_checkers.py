@@ -70,5 +70,14 @@ with tempfile.TemporaryDirectory() as q:
     leak=lambda *z:subprocess.run([sys.executable,str(R/'tools/check_dialogue_leak.py'),str(w),'--shared',*map(str,z)],capture_output=True,text=True)
     r=leak(s);t('leak: two private lines found, words not printed',r.returncode==1 and '2 private lines' in r.stdout and 'cat' not in r.stdout)
     r=leak(s,'--fix');t('leak: fix keeps other text and working code',r.returncode==0 and eval(x.read_text()[2:])==dict(a='[line]',b='[line]',c='open file now'))
+    (s/'script.md').write_text('He said: the grey cat sleeps on my boat.\n\n"Go away."\n');hide=dict(multiline='x="""the grey\\ncat sleeps"""',escaped=r'x="the gr\x65y cat"',joined='x=("the grey "\n "cat sleeps")',short='x="Go away."',longer='x="Mara: a green door opens twice, later"',accent='é="é";x="the grey cat"')
+    def one(src,*z,ext='py'):
+        for o in w.iterdir():o.unlink()
+        (w/f'b.{ext}').write_text(src);return leak(s,*z).returncode
+    t('leak: hidden forms found and fixed',all(one(v)==1 and one(v,'--fix')==0 and '[line]' in (w/'b.py').read_text() and not compile((w/'b.py').read_text(),'b','exec') is None for v in hide.values()))
+    t('leak: escaped json found',one(r'{"a":"the gr\u0065y cat"}',ext='json')==1)
+    t('leak: f-string and comment reported, not called clean',one('x=f"the grey cat {1}"','--fix')==1 and one('# a green door opens twice','--fix')==1)
+    t('leak: short names in code are left alone',one('x="away";y="go"')==0)
+    t('leak: broken script and missing folder stop it',one('x=(')==2 and subprocess.run([sys.executable,str(R/'tools/check_dialogue_leak.py'),str(q/'none'),'--shared',str(s)],capture_output=True).returncode==2)
     t('leak: stops when the script is missing',leak(q/'none').returncode==2)
 print(f'{n-fail} of {n} passed');sys.exit(bool(fail))

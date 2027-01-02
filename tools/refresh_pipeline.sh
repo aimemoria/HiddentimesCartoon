@@ -9,7 +9,7 @@ FILM=${FILM:-film-v8-wip}; CHARS=${CHARS:-character-v8}
 for d in $FILM $CHARS; do test -d "$A/$d" || { echo "missing folder: $A/$d"; exit 1; }; done; test -d "$L"
 mkdir -p "$P"/{film/original-faces,characters,faces,shot-checker,sound,older-tools}
 for d in $FILM; do
-  find "$A/$d" -maxdepth 1 \( -name '*.py' -o -name '*.sh' \) -exec cp {} "$P/film/" \;
+  find "$A/$d" -maxdepth 1 \( -name '*.py' -o -name '*.sh' \) -exec cp -t "$P/film/" {} +
   if [ -d "$A/$d/original-faces" ]; then cp "$A/$d"/original-faces/*.py "$P/film/original-faces/"; fi
 done
 for d in $CHARS; do cp "$A/$d"/*.py "$P/characters/"; done
