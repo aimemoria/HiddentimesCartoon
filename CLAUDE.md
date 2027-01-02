@@ -24,5 +24,5 @@ HiddenTimes makes cinematic 3D cartoon mystery films. This file loads by itself;
 ## Where things are
 - `.claude/skills/`: the eight skills, with their checking scripts.
 - `pipeline/`: snapshot of the working production scripts. See [pipeline/README.md](pipeline/README.md).
-- `tools/`: `setup_workspace.sh` (restore the scene), `refresh_pipeline.sh` (copy newer scripts in), `check_skills.py` and `test_checkers.py` (run after every edit).
+- `tools/`: `setup_workspace.sh` (restore the scene), `refresh_pipeline.sh` (copy newer scripts in), `check_skills.py` and `test_checkers.py` (run after every edit), `check_dialogue_leak.py` (run before every commit that touches scripts).
 - Branch `claude/project-thread-dn5cjx`: characters, previews and movement data. Branch `asset-first-handoff`: approved source models. Both are large; fetch them only when needed.

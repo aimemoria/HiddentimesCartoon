@@ -64,4 +64,11 @@ with tempfile.TemporaryDirectory() as d:
 t('plan: empty list found',bool(SP.check([])));t('plan: seconds and lens must be numbers',all(SP.check([dict(full,**x)]) for x in(dict(seconds='two'),dict(seconds=0),dict(seconds=-2),dict(seconds=float('nan')),dict(lens='wide'))))
 t('map: straight-down camera sees the person',SM.sees(np.array([0,0,3.]),np.array([0,0,1.]),35,1.78,np.array([0,0,1.6])));t('grip: wrong hand refused',stops(lambda:G.place('mug','will-round-body',None,None,None,None,hand='Left')))
 t('grip: unknown name found',subprocess.run([sys.executable,G.__file__,'check','mug','typo','x','y','z','--frames','0-1'],capture_output=True).returncode==1)
+with tempfile.TemporaryDirectory() as q:
+    q=Path(q);s=q/'shared';c=s/'blender-film/asset-first/scripts/short';c.mkdir(parents=True);w=q/'code';w.mkdir();(s/'script.md').write_text('He said: the grey cat sleeps on my boat.')
+    (c/'caps_full.json').write_text(json.dumps(dict(cap=[[0,1,'A green door opens twice.']])));x=w/'a.py';x.write_text("T={'a':'cat sleeps on my','b':\"a green door\",'c':'open file now'}\n")
+    leak=lambda *z:subprocess.run([sys.executable,str(R/'tools/check_dialogue_leak.py'),str(w),'--shared',*map(str,z)],capture_output=True,text=True)
+    r=leak(s);t('leak: two private lines found, words not printed',r.returncode==1 and '2 private lines' in r.stdout and 'cat' not in r.stdout)
+    r=leak(s,'--fix');t('leak: fix keeps other text and working code',r.returncode==0 and eval(x.read_text()[2:])==dict(a='[line]',b='[line]',c='open file now'))
+    t('leak: stops when the script is missing',leak(q/'none').returncode==2)
 print(f'{n-fail} of {n} passed');sys.exit(bool(fail))

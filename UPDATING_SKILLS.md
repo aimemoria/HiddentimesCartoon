@@ -20,7 +20,7 @@ A passing check never makes something Approved. Silence is not approval.
 ## How
 1. Change the row in the skill's status table: new word, short evidence, date. Add a lesson if there is one. Remove instructions that no longer hold.
 2. If it is a lasting rule, change `PRODUCTION_STANDARDS.md` too, and the project's memory notes.
-3. If scripts changed: `tools/refresh_pipeline.sh`.
+3. If scripts changed: `tools/refresh_pipeline.sh`. It removes unpublished dialogue, and stops if it cannot check for it. Before any other commit of scripts, run `python tools/check_dialogue_leak.py`.
 4. Run `python tools/check_skills.py` and `python tools/test_checkers.py`.
 5. Commit with a message that names the technique and the verdict, for example "Hands: relaxed pose approved". Open a pull request to `main`; new sessions load the skills from `main`.
 

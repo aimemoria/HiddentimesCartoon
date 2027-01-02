@@ -17,4 +17,6 @@ cp "$A"/original-faces-v3/*.py "$P/faces/"
 cp "$L"/check/*.py "$P/shot-checker/"; cp "$L"/sound/{place,cut,build}.py "$L"/sound/library/SOURCES.json "$P/sound/"; cp "$B"/round2/scripts/{diag2,qc3,lid,roll,zoom}.py "$P/older-tools/"
 find "$P" -name '*_v[0-9].py' -delete; find "$P" -name '*_t5.py' -delete; rm -f "$P/film/facelife.py"   # old versions; facelife is replaced by check_face.py. sound/sync.py is kept here, not copied
 grep -rlZ "Aime" "$P" | xargs -0 -r sed -i "s/Aime's/the owner's/g; s/Aime/the owner/g"   # public repository: no names
+rm -f "$P"/film/{shots,addlips,mix_full,mix_short}.py   # these are mostly unpublished dialogue
+python3 "$R/tools/check_dialogue_leak.py" "$P" --fix --shared "$W"   # stops here if the private script cannot be read: do not commit then
 echo "pipeline refreshed from: $FILM; $CHARS"

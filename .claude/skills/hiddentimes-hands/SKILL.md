@@ -7,7 +7,7 @@ description: Hand and finger animation, grips and hand detail for HiddenTimes fi
 Hands have been corrected more often than anything else. Never show a picture or thumbnail without looking at each hand at full size.
 
 ## Rules
-1. At rest the four fingers are nearly straight with one soft curve, a little more bent from index to little finger. Not a claw, not spread, not ruler-straight.
+1. At rest the four fingers are nearly straight with one soft curve, a little more bent from index to little finger. Not a claw, not ruler-straight. Fingers lie together, never in an evenly spread fan, and a resting hand really rests on something (owner, Dec 31 2026).
 2. The thumb is visible and separate. In folded hands, thumbs are on top.
 3. Wrists and forearms are never flipped. Roll stays under 95 degrees and bend under 72.
 4. A grip closes finger by finger on the surface. Nothing passes through a handle.
@@ -47,6 +47,7 @@ In a scene script `grip.place()` gives hand rotation, wrist place and fingers. S
 | Ina's hold on the mug handle | **Not working yet** in the data saved Dec 30: a finger runs 6 mm into the handle; the library refuses it | `grip.py`, Dec 31 |
 | Finger closure on the surface (`wrap.py`) | **Measured**: gap 0.1 mm | v8, Dec 30 |
 | Wrist limits (`check_body.py`) | **Measured**: 0 bad frames in v8; finds 76 and 143 in the rejected v7 | Dec 31 |
+| Straight, evenly spread fingers at rest | **Rejected**: looks disabled | owner, Dec 31 2026 |
 | Flipped-hand check | **Measured**: finds hands turned on purpose, clears v8 | Dec 31 |
 | Current relaxed pose | **Partly proven**: numbers pass, yet some fingers still look stiffly spread in the rough video | Dec 31 |
 | Current hand model and texture | **Not approved**: fingers look short, thumb not visible, no skin lines, nails unclear | owner, preview 28, Dec 30 |

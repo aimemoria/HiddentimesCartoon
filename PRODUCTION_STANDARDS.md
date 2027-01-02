@@ -1,18 +1,19 @@
 # HiddenTimes production standards
-Permanent rules from the owner for every character, scene and film. Read them before starting any work, and check every picture and video against them **before** showing it. They should not have to be repeated. Last updated December 31, 2026.
+Permanent rules from the owner for every character, scene and film. Read them before starting any work, and check every picture and video against them **before** showing it. They should not have to be repeated. Last updated January 2, 2027.
 
 ## 1. Movement
 1. The body moves as one connected whole. The eyes and head lead, then hips, spine, neck, head and weight follow. No part stays locked while the rest moves.
 2. Nobody looks stiff or injured. No sideways back bends when reaching. When walking, arms hang and swing; they are not held bent.
 3. Use recorded human motion and existing free, commercially usable assets before posing by hand.
 4. Movement has real weight, and feet don't slide.
+5. When someone sits down, only the eyes glance down. The head stays up and the neck does not bend forward.
 
 ## 2. Hands
 1. Resting fingers are almost straight with a soft curve, never claws and never spread stiff.
 2. Forearms and wrists are never flipped. In folded hands, the thumbs are on top.
 3. Grips are real: fingers close around a handle and never pass through an object.
 4. After any change to a body's height or size, check the hands and the movement again.
-5. Hands show full-length fingers, a visible thumb, clear nails, knuckles and skin lines. Never short, cut off or without texture.
+5. Hands show full-length fingers, a visible thumb, clear nails, knuckles and skin lines. Never short, cut off or without texture. Fingers lie together, softly curved, never in a fan of straight, evenly spread fingers, and a resting hand really rests on something.
 
 ## 3. Faces
 1. The approved original faces stay. No redesign, smoothing or beautifying unless the owner asks.
