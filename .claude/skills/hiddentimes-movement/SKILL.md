@@ -7,7 +7,7 @@ description: Natural body movement, acting and facial expressions for HiddenTime
 The most repeated complaint in this project is stiff, injured-looking movement. Hands have their own skill: `hiddentimes-hands`.
 
 ## Rules
-1. The body is one chain. Eyes lead, then head, then chest and hips; weight shifts before a step or a reach. When the back bends, neck and head go with it.
+1. The body is one chain. Eyes lead, then head, then chest and hips; weight shifts before a step or a reach. When the back bends, neck and head go with it. Sitting down is the exception: only the eyes glance down, the head stays up and the neck does not bend forward (owner, Dec 31 2026).
 2. **Turn feet and hips toward the object before reaching.** A sideways bend is nearly always a missing turn.
 3. Arms hang and swing in a walk. Elbows stay near the body, also when carrying something.
 4. Start from recorded or professionally animated human motion. Hand-made curves only join, bend and aim it.
@@ -56,6 +56,7 @@ Hands under 1.7 m/s, head turn under 200 degrees a second, chest lean sideways u
 | CMU sit 13_05 | **Rejected**: slumped, table out of reach | v7 |
 | Levelling the head whatever the back does | **Rejected**: body bends, head stays fixed | owner, Dec 30 |
 | Coded grey-figure guide for an AI video model | **Rejected**: robotic | openings v1 to v3 |
+| Aiming the head at the chair or table while sitting down | **Rejected**: the neck bends before the sit, because the sit already leans forward | owner, Dec 31 2026 |
 | v7 draft movement | **Rejected**: stiff, as if injured | owner, Dec 30 |
 
 ## Lessons
